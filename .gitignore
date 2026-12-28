@@ -1,0 +1,4 @@
+.backup/
+.impeccable/hook.cache.json
+.impeccable/review/
+.impeccable/mocks/

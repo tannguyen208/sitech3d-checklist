@@ -62,22 +62,75 @@ function createChecklistFile(tab,state,language='vn-ja'){
   const {zipSync,strFromU8,strToU8}=fflate;
   const jaOnly=language==='ja';
   const files=templateFiles(tab,jaOnly);
-  let styles;
+  let styles,freeCount=0;
   const wrapped=new Map();
-  function memoStyle(cell){
-    const id=cell.getAttribute('s')||'0';
-    if(!wrapped.has(id)){
+  // Minimum line counts measured in Excel for the fixed template, starting at row 10.
+  const lines=jaOnly?[
+    [1,1,1,2,2,2,1,1,1,1,1,1,2,3,1,1,2,3],
+    [1,2,2,1,1,1,2,1,3,2,1,1,1,2,1],
+    [1,1,1,1,2,1,1,1,1,1,1,1,2,1,1,1,1,1]
+  ]:[
+    [4,4,3,5,4,6,3,3,3,2,3,3,5,7,3,3,5,7],
+    [4,5,4,3,2,3,5,3,6,4,4,3,3,5,3],
+    [4,3,2,3,7,4,4,4,3,3,3,3,6,3,3,3,3,3]
+  ];
+  const ctx=document.createElement('canvas').getContext('2d');
+  // Wrap Latin words together and allow breaks between Japanese characters.
+  function heightFor(value,width,pt=11){
+    ctx.font=pt+'pt "Yu Gothic", Meiryo, Arial';
+    const limit=(width-6)*1.22;
+    let count=0;
+    for(const line of value.split(/\r?\n/)){
+      let used=0;count++;
+      for(const token of line.match(/[\p{Script=Latin}\p{N}_]+|./gu)||[]){
+        const w=ctx.measureText(token).width;
+        if(used+w>limit&&used){count++;used=0}
+        used+=w;
+        if(used>limit){count+=Math.ceil(used/limit)-1;used=used%limit||limit}
+      }
+    }
+    return Math.ceil(pt*1.7*count+5);
+  }
+  function grow(tr,height){
+    if(height<=Number(tr.getAttribute('ht')))return;
+    tr.setAttribute('ht',Math.min(409,height));
+    tr.setAttribute('customHeight','1');
+  }
+  function memoStyle(cell,left=true,compact=false){
+    const id=cell.getAttribute('s')||'0',key=id+':'+left+':'+compact;
+    if(!wrapped.has(key)){
       styles??=new DOMParser().parseFromString(strFromU8(files['xl/styles.xml']),'application/xml');
       const list=styles.querySelector('cellXfs'),xf=list.children[Number(id)].cloneNode(true);
       let align=xf.querySelector('alignment');
       if(!align){align=styles.createElementNS(xf.namespaceURI,'alignment');xf.prepend(align)}
       align.setAttribute('wrapText','1');
-      align.setAttribute('horizontal','left');
+      align.removeAttribute('shrinkToFit');
+      if(left)align.setAttribute('horizontal','left');
+      if(compact){
+        const fonts=styles.querySelector('fonts');
+        const font=fonts.children[Number(xf.getAttribute('fontId'))].cloneNode(true);
+        font.querySelector('sz').setAttribute('val','9');
+        xf.setAttribute('fontId',fonts.children.length);
+        xf.setAttribute('applyFont','1');
+        fonts.append(font);fonts.setAttribute('count',fonts.children.length);
+        align.setAttribute('horizontal','center');
+      }
       xf.setAttribute('applyAlignment','1');
-      wrapped.set(id,list.children.length);
+      wrapped.set(key,list.children.length);
       list.append(xf);list.setAttribute('count',list.children.length);
     }
-    cell.setAttribute('s',wrapped.get(id));
+    cell.setAttribute('s',wrapped.get(key));
+  }
+  // Additional questions have no dedicated template column.
+  function memoValue(id){
+    const value=state[id+':extra'],memo=state[id+':memo'];
+    const spec=value&&Store.excelInput(id);
+    if(!spec)return memo;
+    const label=jaOnly?spec.label.replace(/^.+?\s*\(([^()]+)\)$/,'$1'):spec.label;
+    const answer=Store.excelValue(id,value,jaOnly);
+    const result='【'+label+'】'+answer+(memo?'\n\n'+memo:'');
+    if(result.length>32767)throw Error('Nội dung vượt giới hạn Excel tại '+label);
+    return result;
   }
   function editSheet(index,edit){
     const path='xl/worksheets/sheet'+index+'.xml';
@@ -92,12 +145,19 @@ function createChecklistFile(tab,state,language='vn-ja'){
       cell.replaceChildren();
       cell.removeAttribute('t');
       if(!value)return;
-      if(tab===0?col==='I':col==='H'||col==='L'){
-        memoStyle(cell);
-        const lineCount=value.split('\\n').reduce((n,line)=>n+Math.max(1,Math.ceil(line.replace(/[^\\x00-\\x7f]/g,'xx').length/(tab?30:36))),0);
+      const width=index===4?(freeCount===1&&ref==='A1'?500:43):
+        tab===0?({D13:93,F20:146}[ref]||(col==='I'?245:0)):
+        ({H:215,L:215,D:326,B:84}[col]||0);
+      if(width){
+        memoStyle(cell,col!=='B');
         const tr=byRow.get(row);
-        tr.setAttribute('ht',Math.max(Number(tr.getAttribute('ht')),Math.min(409,20*lineCount+6)));
-        tr.setAttribute('customHeight','1');
+        let h=heightFor(value,width);
+        // The memo spans all rows of a multi-row drawing item.
+        if(!tab&&col==='I'){
+          const end={7:8,11:13,18:20,21:22,39:40}[row];
+          for(let n=row+1;n<=end;n++)h-=Number(byRow.get(n).getAttribute('ht'));
+        }
+        grow(tr,h);
       }
       cell.setAttribute('t','inlineStr');
       const inline=doc.createElementNS(cell.namespaceURI,'is');
@@ -106,27 +166,53 @@ function createChecklistFile(tab,state,language='vn-ja'){
       text.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
       inline.append(text);cell.append(inline);
     }
+    if(!tab){
+      if(!jaOnly){
+        for(const [row,h] of [[21,114],[23,120],[27,63],[28,63],[42,82]])grow(byRow.get(row),h);
+        // A42 used to spill into the drawing selector in C42.
+        const merges=doc.querySelector('mergeCells');
+        const m=doc.createElementNS(merges.namespaceURI,'mergeCell');
+        m.setAttribute('ref','A42:B42');merges.append(m);
+        merges.setAttribute('count',merges.children.length);
+        memoStyle(byRow.get(42).querySelector('c[r="A42"]'));
+      }
+    }else if(index<=3){
+      if(!jaOnly)memoStyle(byRow.get(10).querySelector('c[r="C10"]'),false,true);
+      lines[index-1].forEach((n,j)=>{
+        const tr=byRow.get(10+j);
+        grow(tr,19*n+6);
+        for(const col of ['A','B'])memoStyle(tr.querySelector('c[r="'+col+(10+j)+'"]'),false);
+      });
+    }
     edit(put,byRow,doc);
     files[path]=strToU8(new XMLSerializer().serializeToString(doc));
   }
   if(tab===0){
     editSheet(1,put=>{
+      if(state['0-1-0:source'])put(20,'F',Store.excelValue('0-1-0',state['0-1-0:source'],jaOnly));
+      put(13,'D',Store.excelValue('0-0-6',state['0-0-6:scaleMethod'],jaOnly));
       put(42,'D',state['0-4-has']);
       for(const [id,row] of drawingCells()){
         const off=id.startsWith('0-4-')&&state['0-4-has']==='なし';
         const skip=/-(dim|manual)$/.test(id)&&state[id.startsWith('0-3')?'0-3-2':'0-4-0']==='-';
         put(row,'H',off||skip?'-':state[id]);
-        put(row,'I',state[id+':memo']);
+        put(row,'I',memoValue(id));
       }
     });
   }else{
     dataSheets.forEach((groups,i)=>editSheet(i+1,(put,rows,doc)=>{
+      const route=state['1-book:route'];
+      if(route){
+        const title='路線：'+route+(jaOnly?'':' / Tuyến: '+route);
+        if(!i)put(1,'A',title);
+        else rows.get(1).querySelector('c[r="A1"] v').textContent=title;
+      }
       function write(row,step,key){
         const id='1-'+step+'-'+key;
         const skip=state[id]==='na';
-        put(row,'H',state[id+':memo']);
+        put(row,'H',memoValue(id));
         put(row,'L',state['1-'+(step+1)+'-'+key+':memo']);
-        put(row,'C',skip?'':'○');
+        put(row,'C',skip?'':typeof key==='number'?'○':'独自');
         for(let n=1;n<=3;n++){
           put(row,'EFG'[n-1],skip?'':state[id+':'+n]);
           put(row,'IJK'[n-1],skip?'':state['1-'+(step+1)+'-'+key+':'+n]);
@@ -140,12 +226,13 @@ function createChecklistFile(tab,state,language='vn-ja'){
         for(const item of state['custom:'+step]||[]){
           const row=next++,copy=prototype.cloneNode(true);
           copy.setAttribute('r',row);
-          copy.setAttribute('ht',Math.min(405,Math.max(50,20*(2+Math.ceil(item.vi.length/45)+Math.ceil(item.ja.length/28)))));
+          copy.setAttribute('ht','45');
           for(const c of copy.querySelectorAll('c'))c.setAttribute('r',c.getAttribute('r').replace(/\d+$/,row));
           if(rows.has(row))rows.get(row).replaceWith(copy);
           else doc.querySelector('sheetData').append(copy);
           rows.set(row,copy);
-          put(row,'A',group);put(row,'B','独自');
+          put(row,'A',group);put(row,'B',item.group&&item.group!=='独自 · Tùy chỉnh'?item.group:'独自');
+
           put(row,'D',jaOnly?item.ja:item.ja+'\n'+item.vi);
           write(row,step,item.key);
         }
@@ -155,6 +242,34 @@ function createChecklistFile(tab,state,language='vn-ja'){
         if(next>1001)doc.querySelector('dimension')?.setAttribute('ref','A1:Z'+(next-1));
       }
     }));
+  }
+  if(tab===1){
+    const entries=Object.entries(state).filter(([k,v])=>/^1-book:free:[A-Z]{1,3}[1-9]\d*$/.test(k)&&v);
+    freeCount=entries.length;
+    if(entries.length)editSheet(4,(put,rows,doc)=>{
+      const ns=doc.documentElement.namespaceURI;
+      const rank=c=>[...c].reduce((n,x)=>26*n+x.charCodeAt(0)-64,0);
+      const data=doc.querySelector('sheetData');
+      for(const [key,value] of entries){
+        const [,col,num]=key.match(/:([A-Z]+)(\d+)$/),row=Number(num);
+        if(row>1048576||rank(col)>16384)throw Error('Vị trí ngoài phạm vi Excel');
+        if(!rows.has(row)){
+          const tr=doc.createElementNS(ns,'row');
+          tr.setAttribute('r',num);
+          data.append(tr);rows.set(row,tr);
+        }
+        const cell=doc.createElementNS(ns,'c');
+        cell.setAttribute('r',col+num);rows.get(row).append(cell);
+        put(row,col,value);
+      }
+      for(const tr of rows.values())if(tr.childElementCount>1)
+        tr.append(...Array.from(tr.children).sort((a,b)=>rank(a.getAttribute('r').replace(/\d/g,''))-rank(b.getAttribute('r').replace(/\d/g,''))));
+      data.append(...Array.from(rows).sort(([a],[b])=>a-b).map(([,tr])=>tr));
+      if(entries.length===1&&entries[0][0]==='1-book:free:A1'){
+        const merges=doc.createElementNS(ns,'mergeCells'),merge=doc.createElementNS(ns,'mergeCell');
+        merge.setAttribute('ref','A1:L1');merges.append(merge);data.after(merges);
+      }
+    });
   }
   if(styles)files['xl/styles.xml']=strToU8(new XMLSerializer().serializeToString(styles));
   return new Blob([zipSync(files,{level:4})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
@@ -175,7 +290,7 @@ function drawingCells(){
 function readChecklistBook(bytes){
   let size=0;
   const files=fflate.unzipSync(bytes,{filter:e=>{
-    if(!/^xl\/(sharedStrings|worksheets\/sheet[123])\.xml$/.test(e.name))return false;
+    if(!/^xl\/(sharedStrings|worksheets\/sheet[1234])\.xml$/.test(e.name))return false;
     size+=e.originalSize;
     if(size>24000000)throw Error('File quá lớn');
     return true;
@@ -212,13 +327,30 @@ async function readChecklistFile(file){
   const template=readChecklistBook(jaOnly?fflate.zipSync(templateFiles(tab,true),{level:0}):Uint8Array.from(atob(checklistTemplates[tab]),c=>c.charCodeAt(0)));
   const state={};
   let marks=0,notes=0,custom=0;
+  if(tab){
+    const title=first.get('A1');
+    if(title&&title!==template(1).get('A1'))state['1-book:route']=title.replace(/^路線[：:]\s*/,'').replace(/^([\s\S]+) \/ Tuyến: \1$/,'$1');
+    for(const [cell,value] of sheet(4)){
+      if(/^[A-Z]{1,3}[1-9]\d*$/.test(cell)){state['1-book:free:'+cell]=value;notes++}
+    }
+  }
   for(let i=1;i<=(tab?3:1);i++){
     const cells=i===1?first:sheet(i),ref=template(i);
     const get=a=>cells.get(a)||'';
     const fail=a=>{throw Error('Kiểm tra lại sheet '+i+', ô '+a+'. Nội dung không khớp mẫu.')};
     const check=a=>{if(!ref.get(a)||get(a)!==ref.get(a))fail(a)};
     function note(a,id){
-      const v=get(a);
+      let v=get(a);
+      const spec=v.startsWith('【')&&Store.excelInput(id);
+      if(spec&&!spec.cell){
+        const label=jaOnly?spec.label.replace(/^.+?\s*\(([^()]+)\)$/,'$1'):spec.label;
+        const prefix='【'+label+'】';
+        if(v.startsWith(prefix)){
+          const [answer,...rest]=v.slice(prefix.length).split('\n\n');
+          state[id+':extra']=Store.excelValue(id,answer,false);
+          v=rest.join('\n\n');
+        }
+      }
       if(v){state[id+':memo']=v;notes++}
     }
     function result(a,id,options){
@@ -229,6 +361,13 @@ async function readChecklistFile(file){
       state[id]=v;marks++;
     }
     if(!tab){
+      const source=get('F20');
+      if(source&&source!==ref.get('F20'))state['0-1-0:source']=Store.excelValue('0-1-0',source,false);
+      else if(get('B20').startsWith(ref.get('B20'))){
+        const extra=get('B20').slice(ref.get('B20').length).trim().replace(/[）)]$/,'');
+        if(extra)state['0-1-0:source']=extra;
+      }
+      if(get('D13'))state['0-0-6:scaleMethod']=Store.excelValue('0-0-6',get('D13'),false);
       result('D42','0-4-has',['あり','なし']);
       for(const [id,row] of drawingCells()){
         check('B'+row);
@@ -262,10 +401,11 @@ async function readChecklistFile(file){
       const row=Number(cell.slice(1));
       if(row<(i===2?25:28))continue;
       const group=groups.find(g=>g[3]===get('A'+row));
-      if(!group||get('B'+row)!=='独自')fail(cell);
+      const section=get('B'+row);
+      if(!group||!['','独自','〇','○'].includes(get('C'+row).trim()))fail(cell);
       const step=group[0],key='ximp'+i+'r'+row;
       const [ja,...lines]=text.split('\n');
-      (state['custom:'+step]??=[]).push({key,ja:jaOnly||lines.length?ja:'独自',vi:lines.length?lines.join('\n'):ja,g:'独自 · Tùy chỉnh'});
+      (state['custom:'+step]??=[]).push({key,ja:jaOnly||lines.length||/[ぁ-鿿]/.test(ja)?ja:'独自',vi:lines.length?lines.join('\n'):ja,g:section&&section!=='独自'?section:'独自 · Tùy chỉnh'});
       custom++;dataRow(row,step,key);
     }
   }

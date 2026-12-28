@@ -256,6 +256,13 @@ header .wrap,.workspace{max-width:1100px}
 }
 @media(max-height:480px){header{position:relative}#topics{top:6px}#links{max-height:65dvh}}
 .memo{margin-top:7px;font:500 12px/1.5 var(--body);color:var(--muted)}
+.excel-pick{margin:10px 0;padding:9px 12px;border:1px solid var(--line);border-radius:9px;min-width:0;color:var(--ink)}
+.excel-pick legend{font-weight:700;padding:0 4px}
+.excel-pick label{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+.excel-pick input[type=checkbox]{width:17px;height:17px;flex:none;accent-color:#167252;cursor:pointer}
+.excel-pick textarea{min-height:42px}
+.excel-pick textarea[hidden]{display:none}
+.fld .radios input{width:auto}
 .memo summary{cursor:pointer;width:fit-content}
 .memo[open] summary{font-weight:700;color:var(--ink)}
 .memo textarea{display:block;width:100%;min-height:66px;margin-top:5px;padding:8px 10px;font:400 14px/1.45 var(--body);color:var(--ink);background:#fffdf4;border:1px solid var(--muted);border-radius:6px;resize:vertical}
@@ -329,6 +336,7 @@ dialog#editor{width:min(520px,calc(100vw - 32px));padding:0;border:2px solid var
 dialog#editor::backdrop{background:rgba(22,20,27,.35)}
 #edForm{padding:18px 18px 14px;display:grid;gap:12px}
 #edForm h2{font:700 16px/1.3 var(--display);margin:0}
+.fld[hidden]{display:none}
 .fld{display:grid;gap:4px;font-size:12.5px;font-weight:600}
 .fld input,.fld textarea{font:400 14.5px/1.45 var(--body);color:var(--ink);border:1px solid var(--muted);border-radius:6px;padding:8px 10px;background:#fff;width:100%}
 .fld textarea{min-height:64px;resize:vertical}
@@ -343,6 +351,28 @@ dialog#editor::backdrop{background:rgba(22,20,27,.35)}
 #links .done-ic{display:inline-block;width:13px;height:13px;vertical-align:-1px;margin-left:4px}
 @media(max-width:840px){#menu{display:inline-grid;background:var(--lilac-soft)}}
 @media(max-width:520px){.ibtn{width:32px;height:32px}.igroup>.ibtn{width:32px}.tool-end{gap:6px}}
+dialog#projects{width:min(540px,calc(100vw - 32px));padding:0;border:2px solid var(--line);border-radius:12px;box-shadow:5px 6px var(--line);background:var(--card);color:var(--ink)}
+dialog#projects::backdrop{background:rgba(22,20,27,.35)}
+.pj{padding:18px 18px 14px;display:grid;gap:12px}
+.pj-head{display:flex;align-items:center;gap:8px}
+.pj-head h2{flex:1;font:700 16px/1.3 var(--display);margin:0}
+#pjList{list-style:none;margin:0;padding:2px 4px 4px 0;display:grid;gap:8px;max-height:min(50dvh,420px);overflow:auto}
+.pj-row{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.pj-row.current{background:var(--mint-soft);box-shadow:2px 2px var(--line)}
+.pj-name{flex:1;min-width:0;display:grid;gap:2px}
+.pj-name b{font-size:14px;overflow-wrap:anywhere}
+.pj-name small{color:var(--muted);font-size:12px}
+.pj-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.radios{flex-wrap:wrap}
+.notices{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:grid;gap:8px;width:min(560px,calc(100vw - 32px));pointer-events:none}
+.notice{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:7px 7px 7px 14px;border:2px solid var(--line);border-radius:10px;box-shadow:3px 3px var(--line);background:var(--card);font-size:13.5px;font-weight:500}
+.notice[hidden]{display:none}
+.notice .msg{flex:1;min-width:0}
+.notice.warn{background:var(--yellow-soft)}
+.notice.err{background:var(--red-soft)}
+.pending-only .item:not(.pending),.pending-only .exhibit:not(.has-pending){display:none}
+.all-clear{margin:18px 0;padding:14px;border:2px dashed var(--line);border-radius:8px;background:var(--mint-soft);text-align:center;font-weight:600}
+.all-clear[hidden]{display:none}
 #exportChoices{position:fixed;inset:auto;margin:0;padding:4px;border:2px solid var(--line);border-radius:13px;background:var(--card);box-shadow:3px 3px var(--line)}
 #exportChoices button{display:block;width:100%;border:0;border-radius:8px;text-align:left;background:transparent;padding:8px 16px;color:var(--ink);font:700 14px var(--body);cursor:pointer}
 #exportChoices button:hover,#exportChoices button:focus-visible{background:var(--yellow)}
@@ -359,7 +389,7 @@ dialog#editor::backdrop{background:rgba(22,20,27,.35)}
   <div class="wrap">
     <div class="title-row">
       <h1>Checklist <em>SiTECH 3D</em></h1>
-      <p class="sub"><span lang="ja">図面照査 → データ作成</span> · tự lưu trên máy này</p>
+      <p class="sub"><span lang="ja">図面照査 → データ作成</span> · Công trình: <b id="projName"></b></p>
     </div>
     <div class="tabs" role="tablist" aria-label="Công việc">
       <button type="button" role="tab" id="tab0" aria-controls="panel0" aria-selected="true">Kiểm tra bản vẽ</button>
@@ -374,6 +404,8 @@ dialog#editor::backdrop{background:rgba(22,20,27,.35)}
       <button class="ibtn" type="button" id="menu" data-icon="menu" title="Mục lục" aria-label="Mục lục" aria-expanded="false" aria-controls="topics"></button>
       <label class="switch"><input type="checkbox" id="onlyMe"><span class="knob"></span>Chỉ hiện việc của tôi</label>
       <div class="tool-end">
+        <button class="ibtn" id="pendingOnly" type="button" data-icon="filter" title="Chỉ hiện mục còn tồn" aria-label="Chỉ hiện mục còn tồn" aria-pressed="false"></button>
+        <button class="ibtn" id="copyPending" type="button" data-icon="copy" title="Sao chép danh sách mục còn tồn để gửi người KT" aria-label="Sao chép danh sách mục còn tồn"></button>
         <button class="ibtn" id="openAll" type="button" data-icon="expand" title="Mở hết" aria-label="Mở hết"></button>
         <input id="excelFiles" type="file" accept=".xlsx" multiple hidden>
         <div class="igroup" role="group" aria-label="Excel">
@@ -386,6 +418,7 @@ dialog#editor::backdrop{background:rgba(22,20,27,.35)}
         </div>
         <button class="ibtn danger" id="reset" type="button" data-icon="reset" title="Làm lại từ đầu (xóa kết quả của tab này)" aria-label="Làm lại từ đầu"></button>
         <span class="tsep" aria-hidden="true"></span>
+        <button class="ibtn" id="projectsBtn" type="button" data-icon="folder" title="Công trình và sao lưu" aria-label="Công trình và sao lưu" aria-haspopup="dialog"></button>
         <button class="ibtn mode" id="editMode" type="button" data-icon="edit" title="Chỉnh sửa nội dung" aria-label="Chỉnh sửa nội dung" aria-pressed="false"></button>
       </div>
     </div>
@@ -400,7 +433,7 @@ dialog#editor::backdrop{background:rgba(22,20,27,.35)}
 <main id="app">
   <div class="legend">
     <span><i class="sw me"></i><span class="tag me">BẠN LÀM</span><span lang="ja">作成者</span> · người lập dữ liệu</span>
-    <span><i class="sw ck"></i><span class="tag ck">NGƯỜI KT LÀM</span><span lang="ja">メイン・補助</span> · kiểm tra chính/phụ</span>
+    <span><i class="sw ck"></i><span class="tag ck">NGƯỜI KT LÀM</span><span lang="ja">メイン・補助</span> · người kiểm tra chính / phụ</span>
   </div>
 </main>
 </div>
@@ -417,10 +450,36 @@ dialog#editor::backdrop{background:rgba(22,20,27,.35)}
   </form>
 </dialog>
 
+<dialog id="projects" aria-labelledby="pjTitle">
+  <div class="pj">
+    <div class="pj-head"><h2 id="pjTitle">Công trình</h2>
+      <button class="ibtn sm" id="pjClose" type="button" data-icon="x" title="Đóng" aria-label="Đóng"></button></div>
+    <ul id="pjList"></ul>
+    <div class="pj-actions">
+      <button class="ibtn go" id="pjNew" type="button" data-icon="plus" title="Thêm công trình mới" aria-label="Thêm công trình mới"></button>
+      <span class="tsep" aria-hidden="true"></span>
+      <span class="igroup" role="group" aria-label="Sao lưu">
+        <button class="ibtn xl-out" id="pjBackup" type="button" data-icon="download" title="Tải bản sao lưu toàn bộ công trình (.json)" aria-label="Tải bản sao lưu (.json)"></button>
+        <button class="ibtn xl-in" id="pjRestore" type="button" data-icon="upload" title="Khôi phục từ file sao lưu (.json)" aria-label="Khôi phục từ file sao lưu"></button>
+      </span>
+      <input id="backupFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p class="ed-note">Dữ liệu lưu trong trình duyệt của máy này. Nên tải bản sao lưu (.json) định kỳ và khi đổi máy.</p>
+  </div>
+</dialog>
+<div class="notices">
+  <div id="alerts"></div>
+  <div id="toast" class="notice" role="status" aria-live="polite" hidden><span class="msg"></span>
+    <button class="ibtn sm" type="button" data-undo data-icon="undo" title="Hoàn tác" aria-label="Hoàn tác" hidden></button>
+    <button class="ibtn sm" type="button" data-close data-icon="x" title="Đóng thông báo" aria-label="Đóng thông báo"></button></div>
+</div>
+
 <script src="assets/checklist-data.js"></script>
+<script src="assets/checklist-legacy-text.js"></script>
 <script src="assets/checklist-store.js"></script>
-<script>
-const KEY='sitech3d-checklist-v1';
+<script src="assets/checklist-export.js"></script>
+<script type="module">
+await Store.ready;   // IndexedDB nạp bất đồng bộ
 const S=Store.state;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -440,7 +499,12 @@ const ICONS={
   download:'M12 4v11M7 10l5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4',
   reset:'M4 4v6h6M5.6 15a7.5 7.5 0 1 0 1.8-7.8L4 10',
   restore:'M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5M12 7v5l3 2',
-  todo:'M4 6h10M4 12h10M4 18h7M18 14v7M14.5 17.5h7'
+  todo:'M4 6h10M4 12h10M4 18h7M18 14v7M14.5 17.5h7',
+  folder:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  copy:'M9 9h11v11H9zM5 15H4V4h11v1',
+  filter:'M4 5h16l-6 7.5V18l-4 2v-7.5z',
+  undo:'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
+  enter:'M5 12h14M13 6l6 6-6 6'
 };
 const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 const iconBtn=(icon,label,attrs='',cls='')=>`<button type="button" class="ibtn ${cls}" title="${esc(label)}" aria-label="${esc(label)}" ${attrs}>${svg(icon)}</button>`;
@@ -459,7 +523,7 @@ const app=document.getElementById('app');
 const legend=app.innerHTML;
 const tabs=[...document.querySelectorAll('[role="tab"]')];
 let active=0;
-try{active=localStorage.getItem(KEY+'-tab')==='1'?1:0}catch{}
+active=Store.pref('tab')===1?1:0;
 const panel=()=>document.getElementById('panel'+active);
 const labels={'道路':'道路 · Đường','河川':'河川 · Sông','あり':'あり · Có','なし':'なし · Không'};
 const statuses=['〇','差異有','要相談','-'];
@@ -472,11 +536,38 @@ let stepMap=new Map();   // sid → step (từ Store.steps)
 function buttons(id,values,label){
   return `<div class="seg" role="group" aria-label="${esc(label)}">${values.map(v=>`<button type="button" data-v="${v}" data-id="${id}" aria-pressed="false">${labels[v]||v}</button>`).join('')}</div>`;
 }
+function excelField(key,label,hint){
+  return `<label class="memo" style="display:block">${esc(label)}
+    <textarea rows="2" maxlength="32767" data-excel-field="${key}" placeholder="${esc(hint)}">${esc(S[key]||'')}</textarea></label>`;
+}
+function bookFields(){
+  const free=Object.keys(S).filter(k=>/^1-book:free:[A-Z]{1,3}[1-9]\d*$/.test(k)&&k!=='1-book:free:A1');
+  return `<details class="memo" ${S['1-book:route']||S['1-book:free:A1']||free.length?'open':''}>
+    <summary>Tên tuyến và ghi chú chung · 路線・フリー記入</summary>
+    ${excelField('1-book:route','Tên tuyến · 路線','Mặc định theo mẫu Excel: 本線')}
+    ${excelField('1-book:free:A1','Ghi tự do · フリー記入 (A1)','Nội dung chung cho các bước kiểm tra dữ liệu')}
+    ${free.map(k=>excelField(k,'フリー記入 · '+k.split(':').pop(),'')).join('')}
+  </details>`;
+}
+function inputBlock(id){
+  const spec=Store.excelInput(id);
+  if(!spec)return '';
+  const {key,label,options}=spec;
+  if(!options.length)return excelField(key,label,spec.cell?'Nhập nội dung cho ô '+spec.cell:'Nhập nội dung');
+  const {selected,other}=Store.splitInput(spec,S[key]);
+  return `<fieldset class="memo excel-pick" data-pick="${key}">
+    <legend>${esc(label)}</legend>
+    <span>Chọn một hoặc nhiều · 複数選択可</span>
+    ${options.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${selected.has(o)?'checked':''}>${esc(o)}</label>`).join('')}
+    <label><input type="checkbox" data-other ${other?'checked':''}>Khác (その他)</label>
+    <textarea aria-label="Khác (その他)" maxlength="32767" placeholder="Nhập nội dung khác" ${other?'':'hidden'}>${esc(other)}</textarea>
+  </fieldset>`;
+}
 function memoField(id,step,it){
   if(it.gate)return '';
   const label=!isRounds(tabOf(step.id))?'Ghi chú · メモ':step.role==='me'?'Ghi chú người lập · 作成メモ':'Ghi chú người kiểm tra · 確認メモ';
   const value=S[id+':memo']||'';
-  return `<details class="memo" ${value?'open':''}><summary>${label}</summary><textarea rows="2" maxlength="32767" data-memo="${id}" aria-label="${label}" placeholder="${esc(memoPlaceholder(step,it))}">${esc(value)}</textarea></details>`;
+  return `${inputBlock(id)}<details class="memo" ${value?'open':''}><summary>${label}</summary><textarea rows="2" maxlength="32767" data-memo="${id}" aria-label="${label}" placeholder="${esc(memoPlaceholder(step,it))}">${esc(value)}</textarea></details>`;
 }
 /* Gợi ý cần ghi gì: theo kết quả đang chọn trước, rồi gợi ý riêng của mục, cuối cùng là gợi ý chung. */
 const defaultHints=new Map(DEFAULT_CONTENT.tabs.flatMap(t=>t.topics.flatMap(p=>p.items.filter(i=>i.memoHint).map(i=>[p.id+'-'+i.key,i.memoHint]))));
@@ -550,7 +641,7 @@ function exhibitHtml(pi,step,idx){
     <span class="cnt"></span>${IC.chev}</summary><div class="body">`;
   if(step.flow)h+=`<div class="flow">${IC.flow}<span>${esc(step.flow)}</span></div>`;
   if(rnd){
-    h+=`<div class="grp">${role==='me'?'Tự kiểm · 〇 Đạt · △ Cần sửa':'Kiểm tra · ○ Đạt · 修正 Yêu cầu sửa'}</div>`;
+    h+=`<div class="grp">${role==='me'?'Tự kiểm tra · 〇 Đạt · △ Cần sửa':'Kiểm tra · ○ Đạt · 修正 Yêu cầu sửa'}</div>`;
     if(!step.owner&&S[step.id+'-0']===true)h+='<p class="other">Bản cũ đã đánh dấu sửa xong cả bước. Chưa có kết quả từng mục.</p>';
   }
   let group;
@@ -571,7 +662,9 @@ function build(){
     html+=`<div role="tabpanel" id="panel${pi}" aria-labelledby="tab${pi}" ${pi===active?'':'hidden'}>${pi?legend:''}`;
     html+=`<div class="phase">${IC['p'+pi]}<h2>${esc(tab.heading)}<span class="ja">${esc(tab.ja)}</span></h2></div><p class="phase-sub">${esc(tab.sub)}</p>`;
     html+=`<div class="ed-only ed-banner"><span class="ed-msg">Đang chỉnh sửa nội dung tab này. Dữ liệu lưu trên máy này.</span>${iconBtn('restore','Khôi phục nội dung gốc của tab','data-act="restore"','danger')}<span class="tsep" aria-hidden="true"></span>${iconBtn('check','Xong chỉnh sửa','data-act="done-edit"','go')}</div>`;
+    if(pi)html+=bookFields();
     Store.steps(pi).forEach((step,idx)=>{stepMap.set(step.id,step);html+=exhibitHtml(pi,step,idx)});
+    html+='<p class="all-clear" hidden>Không còn mục tồn trong tab này.</p>';
     html+=`<button type="button" class="add-row topic ed-only" data-act="add-topic" title="Thêm chủ đề mới" aria-label="Thêm chủ đề mới">${svg('plus')}</button></div>`;
   });
   html+=`<div class="end">${IC.end}</div>`;
@@ -590,7 +683,7 @@ function render(){
       const master=topic.id+'-'+key;
       const na=rnd&&S[master]==='na';
       el.hidden=!!(gate&&it!==gate&&S[topic.id+'-'+gate.key]===gate.gate)||!!(it.hideIf&&S[it.hideIf.id]===it.hideIf.value);
-      if(el.hidden)return;
+      if(el.hidden){el.classList.remove('pending');return}
       let ok=!!S[id];
       if(rnd){
         const self=results(master),review=results(topic.review.id+'-'+key);
@@ -604,11 +697,12 @@ function render(){
         peer.hidden=!memo;
         peer.textContent=memo?(checker?'Người lập · ':'Người KT · ')+memo:'';
         const other=el.querySelector('.other');
-        other.textContent=na?'対象外 · Không áp dụng':(checker?'Tự kiểm':'Người KT')+' · '+(checker?self:review).map((v,i)=>(i+1)+' '+(v||'—')).join('  /  ');
+        other.textContent=na?'対象外 · Không áp dụng':(checker?'Tự kiểm tra':'Người KT')+' · '+(checker?self:review).map((v,i)=>(i+1)+' '+(v||'—')).join('  /  ');
         other.classList.toggle('warn',!na&&(needs||self[a]==='△'));
       }
       el.classList.toggle('done',!na&&ok&&(rnd||!['差異有','要相談'].includes(S[id])));
       el.classList.toggle('na',na);
+      el.classList.toggle('pending',!na&&!el.classList.contains('done'));
       el.querySelector('.rounds')?.toggleAttribute('hidden',na);
       el.querySelectorAll('.seg button').forEach(b=>{
         const on=b.dataset.v===S[b.dataset.id];
@@ -621,7 +715,12 @@ function render(){
     const any=ex.querySelectorAll('.item').length;
     ex.querySelector('.cnt').textContent=t?`${d}/${t}`:any?'対象外':'—';
     ex.classList.toggle('complete',any>0&&d===t);
+    ex.classList.toggle('has-pending',d<t);
     if(!ex.closest('[role=tabpanel]').hidden&&!(onlyMine()&&ex.classList.contains('ck'))){total+=t;done+=d}
+  });
+  document.querySelectorAll('[role=tabpanel]').forEach((pn,i)=>{
+    const sel=(i===1&&only.checked?'.exhibit.me':'.exhibit')+'.has-pending';
+    pn.querySelector('.all-clear').hidden=!(pendingOnly()&&!pn.querySelector(sel));
   });
   updateOpenButton();
   refreshTopics();
@@ -668,6 +767,22 @@ function openEditor(title,fields,save,note){
   const n=document.getElementById('edNote');n.hidden=!note;n.textContent=note||'';
   onSave=save;
   editor.returnValue='';
+  const opts=edForm.elements.inputOptions;
+  if(opts){
+    opts.rows=5;
+    const sync=()=>{
+      const multi=edForm.elements.inputKind.value==='multi',off=edForm.elements.inputKind.value==='none';
+      const label=edForm.elements.inputLabel;
+      label.required=!off;
+      label.closest('.fld').hidden=off;
+      opts.closest('.fld').hidden=!multi;
+      opts.required=multi;
+      opts.setCustomValidity(multi&&(!opts.value.trim()||opts.value.includes(', '))?'Mỗi lựa chọn viết trên một dòng, không dùng dấu phẩy kèm khoảng trắng.':'');
+    };
+    opts.oninput=sync;
+    edForm.querySelectorAll('[name=inputKind]').forEach(el=>el.onchange=sync);
+    sync();
+  }
   editor.showModal();
   edForm.querySelector('input,textarea')?.focus();
 }
@@ -691,13 +806,21 @@ function topicFields(pi,step,isNew){
   return fs;
 }
 function itemFields(it={},topicId=''){
-  return [
+  const spec=it.key?Store.excelInput(topicId+'-'+it.key):null;
+  const fields=[
     {name:'vi',label:'Nội dung',hint:'tiếng Việt',required:true,value:it.vi},
     {name:'ja',label:'Nội dung tiếng Nhật',hint:'giữ nguyên văn nếu có',lang:'ja',value:it.ja},
     {name:'tip',label:'Mẹo / lưu ý',hint:'tùy chọn',type:'textarea',max:600,value:it.tip},
     {name:'group',label:'Nhóm',hint:'tùy chọn, mục cùng nhóm hiện dưới một tiêu đề',value:it.group},
     {name:'memoHint',label:'Gợi ý ghi chú',hint:'cần ghi gì, hiện mờ trong ô ghi chú',max:300,value:it.memoHint??(it.key?defaultHints.get(topicId+'-'+it.key):'')}
   ];
+  if(!it.gate)fields.push(
+    {name:'inputKind',label:spec?.cell?'Ô nhập Excel · '+spec.cell:'Ô nhập bổ sung',type:'radio',
+      value:spec?(spec.options.length?'multi':'text'):'none',
+      options:[...(spec?.cell?[]:[['none','Không']]),['multi','Chọn nhiều'],['text','Văn bản']]},
+    {name:'inputLabel',label:'Tên ô nhập',hint:spec?.cell?'Việt (日本語)':'Khi xuất, ghi ở đầu ô ghi chú của mục',max:160,value:spec?.label},
+    {name:'inputOptions',label:'Danh sách lựa chọn',hint:'mỗi dòng một mục Việt (日本語), tự thêm Khác',type:'textarea',max:3000,value:spec?.choices.join('\n')});
+  return fields;
 }
 function focusStep(sid){
   const ex=app.querySelector(`.exhibit[data-sid="${sid}"]`);
@@ -745,6 +868,20 @@ app.addEventListener('change',e=>{
 });
 
 app.addEventListener('input',e=>{
+  if(e.target.dataset.excelField){
+    Store.setValue(e.target.dataset.excelField,e.target.value);
+    return;
+  }
+  const group=e.target.closest('[data-pick]');
+  if(group){
+    const other=group.querySelector('textarea');
+    other.hidden=!group.querySelector('[data-other]').checked;
+    if(!other.hidden&&e.target.matches('[data-other]'))other.focus();
+    const values=[...group.querySelectorAll('input:checked:not([data-other])')].map(c=>c.value);
+    if(!other.hidden&&other.value.trim())values.push(other.value);
+    Store.setValue(group.dataset.pick,values.join(', '));
+    return;
+  }
   if(!e.target.matches('[data-memo]'))return;
   const id=e.target.dataset.memo;
   Store.setValue(id+':memo',e.target.value||undefined);
@@ -778,9 +915,8 @@ const actions={
     },step.topic.builtin?'Chủ đề gốc: tên trong file Excel xuất ra vẫn theo mẫu.':'');
   },
   'del-topic'({step}){
-    const n=step.topic.items.length;
-    if(!confirm(`Xóa chủ đề “${step.vi}”${step.topic.review?' và bước kiểm tra đi kèm':''}?\n${n} mục cùng kết quả, ghi chú, việc cần làm sẽ bị xóa.`))return;
     Store.removeTopic(step.id);rebuild();
+    undoable(`Đã xóa chủ đề “${step.vi}”${step.topic.review?' và bước kiểm tra đi kèm':''}`);
   },
   'up-topic'({step}){Store.moveTopic(step.id,-1);rebuild();focusStep(step.id)?.querySelector('[data-act="up-topic"]')?.focus()},
   'down-topic'({step}){Store.moveTopic(step.id,1);rebuild();focusStep(step.id)?.querySelector('[data-act="down-topic"]')?.focus()},
@@ -793,11 +929,11 @@ const actions={
   'edit-item'({step,it}){
     const builtin=builtinKeys.get(step.topic.id)?.has(it.key);
     openEditor('Sửa mục',itemFields(it,step.topic.id),data=>{Store.updateItem(step.topic.id,it.key,data);rebuild()},
-      builtin?'Mục gốc từ Excel: file Excel xuất ra vẫn dùng nội dung gốc của mẫu, chỉ lấy kết quả và ghi chú.':'');
+      builtin?'Mục gốc từ Excel: file Excel xuất ra vẫn dùng nội dung gốc của mẫu, kèm kết quả, ô nhập và ghi chú.':'');
   },
   'del-item'({step,it}){
-    if(!confirm(`Xóa mục “${it.vi}”?\nKết quả, ghi chú và việc cần làm của mục này (cả hai người) sẽ bị xóa.`))return;
     Store.removeItem(step.topic.id,it.key);rebuild();
+    undoable(`Đã xóa mục “${it.vi}”`);
   },
   'up-item'({step,it}){Store.moveItem(step.topic.id,it.key,-1);rebuild();app.querySelector(`.item[data-id="${step.id}-${it.key}"] [data-act="up-item"]`)?.focus()},
   'down-item'({step,it}){Store.moveItem(step.topic.id,it.key,1);rebuild();app.querySelector(`.item[data-id="${step.id}-${it.key}"] [data-act="down-item"]`)?.focus()},
@@ -806,10 +942,10 @@ const actions={
     const id=btn.closest('.todo').dataset.todo,t=it.todos.find(x=>x.id===id);
     showTodoForm(el.querySelector('.todos'),t.text,id);
   },
-  'del-todo'({step,it,btn}){Store.removeTodo(step.topic.id,it.key,btn.closest('.todo').dataset.todo);refreshTodos(step.topic.id,it.key)},
+  'del-todo'({step,it,btn}){Store.removeTodo(step.topic.id,it.key,btn.closest('.todo').dataset.todo);refreshTodos(step.topic.id,it.key);undoable('Đã xóa việc cần làm')},
   'restore'(){
     if(!confirm(`Khôi phục nội dung gốc của tab “${tabs[active].textContent}”?\nChủ đề, mục tự thêm và mọi việc cần làm sẽ bị xóa. Kết quả của các mục gốc được giữ.`))return;
-    Store.restoreDefaults(active);rebuild();
+    Store.restoreDefaults(active);rebuild();undoable('Đã khôi phục nội dung gốc của tab');
   },
   'done-edit'(){setEditing(false);editBtn.focus()}
 };
@@ -863,12 +999,21 @@ editBtn.onclick=()=>setEditing(!EditorState.isOpen);
 
 const only=document.getElementById('onlyMe');
 const onlyMine=()=>only.checked&&active===1;
-try{only.checked=localStorage.getItem(KEY+'-only')==='1'}catch{}
-const applyOnly=()=>{document.body.classList.toggle('hide-ck',only.checked);try{localStorage.setItem(KEY+'-only',only.checked?'1':'0')}catch{}};
+only.checked=!!Store.pref('only');
+const applyOnly=()=>{document.body.classList.toggle('hide-ck',only.checked);Store.setPref('only',only.checked)};
 only.addEventListener('change',()=>{applyOnly();render()});applyOnly();
+const pendingBtn=document.getElementById('pendingOnly');
+const pendingOnly=()=>document.body.classList.contains('pending-only');
+function setPendingOnly(on){
+  document.body.classList.toggle('pending-only',on);
+  pendingBtn.setAttribute('aria-pressed',String(on));
+}
+setPendingOnly(!!Store.pref('pending'));
+pendingBtn.onclick=()=>{setPendingOnly(!pendingOnly());Store.setPref('pending',pendingOnly());render()};
 const expand=document.getElementById('openAll');
 function visibleSteps(){
-  return [...panel().querySelectorAll(onlyMine()?'.me .step':'.step')];
+  const ex=(onlyMine()?'.exhibit.me':'.exhibit')+(pendingOnly()?'.has-pending':'');
+  return [...panel().querySelectorAll(ex+' > .step')];
 }
 function updateOpenButton(){
   const all=visibleSteps().every(d=>d.open),label=all?'Thu gọn hết':'Mở hết';
@@ -883,7 +1028,7 @@ expand.onclick=()=>{
 };
 document.getElementById('reset').onclick=()=>{
   if(!confirm('Xóa toàn bộ kết quả, ghi chú và đánh dấu việc cần làm trong tab “'+tabs[active].textContent+'”?\nNội dung chủ đề và mục vẫn giữ nguyên.'))return;
-  Store.resetProgress(active);rebuild();
+  Store.resetProgress(active);rebuild();undoable('Đã xóa kết quả của tab “'+tabs[active].textContent+'”');
 };
 function selectTab(i){
   toggleMenu(false);
@@ -894,7 +1039,7 @@ function selectTab(i){
     document.getElementById('panel'+j).hidden=j!==i;
   });
   only.closest('.switch').hidden=i===0;
-  try{localStorage.setItem(KEY+'-tab',String(i))}catch{}
+  Store.setPref('tab',i);
   render();
 }
 tabs.forEach((tab,i)=>{
@@ -917,13 +1062,11 @@ function compactTopics(compact){
   fold.title=compact?'Mở rộng mục lục':'Thu gọn mục lục';
   fold.setAttribute('aria-label',fold.title);
 }
-let compactSaved=false;
-try{compactSaved=localStorage.getItem(KEY+'-compact')==='1'}catch{}
-compactTopics(compactSaved);
+compactTopics(!!Store.pref('compact'));
 fold.onclick=()=>{
   const compact=fold.getAttribute('aria-expanded')==='true';
   compactTopics(compact);
-  try{localStorage.setItem(KEY+'-compact',compact?'1':'0')}catch{}
+  Store.setPref('compact',compact);
   syncTopic();
   if(selected)markTopic(selected);
 };
@@ -986,9 +1129,8 @@ for(const group of app.querySelectorAll('[role=tabpanel]')){
   group.querySelector('.exhibit.me:not(.complete) .step')?.setAttribute('open','');
 }
 updateOpenButton();
-</script>
-<script src="assets/checklist-export.js"></script>
-<script>
+
+/* ---------- Excel ---------- */
 const picker=document.getElementById('excelFiles'),importBtn=document.getElementById('importExcel');
 importBtn.onclick=()=>picker.click();
 picker.onchange=async()=>{
@@ -1004,10 +1146,11 @@ picker.onchange=async()=>{
       if(books.some(b=>b.tab===book.tab))throw Error('Hai file cùng mẫu. Chỉ chọn một file cho mỗi tab.');
       books.push(book);
     }
-    const info=books.map(({tab,marks,notes,custom})=>tabs[tab].textContent+' · '+marks+' kết quả, '+notes+' ghi chú'+(tab?', '+custom+' mục tùy chỉnh':''));
+    const info=books.map(({tab,marks,notes,custom,state})=>tabs[tab].textContent+' · '+marks+' kết quả, '+notes+' ghi chú'+(tab?', '+custom+' mục tùy chỉnh':(state['0-0-6:scaleMethod']?', có cách căn tỷ lệ':'')+(state['0-1-0:source']?', có tài liệu đối chiếu':'')));
     if(!confirm(info.join('\n')+'\n\nThay thế kết quả, ghi chú và mục tùy chỉnh của các bước theo mẫu Excel bằng dữ liệu trong file?\nChủ đề tự tạo không bị ảnh hưởng.'))return;
     Store.importExcel(books);
     build();
+    undoable('Đã nhập dữ liệu từ Excel');
     selectTab(books.length===1?books[0].tab:active);
     for(const {tab} of books){
       const root=document.getElementById('panel'+tab);
@@ -1038,15 +1181,166 @@ exportChoices.onclick=function(event){
     if(typeof createChecklistFile!=='function')throw Error('Thiếu file assets/checklist-export.js');
     const {state,skipped}=Store.toExcelState(active);
     if(skipped.length&&!confirm('Mẫu Excel không có chỗ cho:\n• '+skipped.join('\n• ')+'\n\nVẫn xuất phần còn lại?'))return;
-    const url=URL.createObjectURL(createChecklistFile(active,state,language));
-    const a=document.createElement('a');
-    const date=new Date();
-    const stamp=new Date(date-date.getTimezoneOffset()*60000).toISOString().slice(0,19).replace(/[-:]/g,'').replace('T','_');
-    a.href=url;
-    a.download='SiTECH3D_'+(active?'データチェック':'図面照査')+'_'+language.toUpperCase()+'_'+stamp+'.xlsx';
-    document.body.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    const name=Store.currentProject().name.replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40);
+    download(createChecklistFile(active,state,language),
+      'SiTECH3D_'+(name?name+'_':'')+(active?'データチェック':'図面照査')+'_'+language.toUpperCase()+'_'+fileStamp()+'.xlsx');
   }catch(err){alert('Không thể xuất Excel. '+err.message)}
+};
+
+/* ---------- tải file ---------- */
+function fileStamp(){
+  const d=new Date();
+  return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,19).replace(/[-:]/g,'').replace('T','_');
+}
+function download(blob,name){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+/* ---------- thông báo: toast (có hoàn tác) + cảnh báo lưu dữ liệu ---------- */
+const toast=document.getElementById('toast'),undoBtn=toast.querySelector('[data-undo]');
+let toastTimer;
+function hideToast(){toast.hidden=true;clearTimeout(toastTimer)}
+function showToast(msg,onUndo){
+  clearTimeout(toastTimer);
+  toast.querySelector('.msg').textContent=msg;
+  undoBtn.hidden=!onUndo;
+  undoBtn.onclick=onUndo?()=>{hideToast();onUndo()}:null;
+  toast.hidden=false;
+  toastTimer=setTimeout(hideToast,onUndo?10000:4000);
+}
+toast.querySelector('[data-close]').onclick=hideToast;
+function undoable(msg){
+  showToast(msg,()=>{
+    if(!Store.undo())return;
+    rebuild();
+    showToast('Đã hoàn tác');
+  });
+}
+const alerts=document.getElementById('alerts');
+function showAlert(kind,msg,action){
+  let el=alerts.querySelector(`[data-kind="${kind}"]`);
+  if(!el){
+    el=document.createElement('div');
+    el.className='notice '+(kind==='stale'?'warn':'err');
+    el.dataset.kind=kind;el.setAttribute('role','alert');
+    alerts.append(el);
+  }
+  el.innerHTML=`<span class="msg">${esc(msg)}</span>`+(action?iconBtn(action.icon,action.label,'data-run','sm'):'')+iconBtn('x','Đóng cảnh báo','data-dismiss','sm');
+  if(action)el.querySelector('[data-run]').onclick=action.run;
+  el.querySelector('[data-dismiss]').onclick=()=>el.remove();
+}
+const staleAlert=()=>showAlert('stale','Dữ liệu vừa thay đổi ở một tab khác. Tab này đã ngừng lưu, hãy tải lại trang để làm tiếp.',
+  {icon:'reset',label:'Tải lại trang',run:()=>location.reload()});
+addEventListener('store:stale',staleAlert);
+addEventListener('store:error',e=>{
+  const reason=e.detail?.reason;
+  if(reason==='stale')return staleAlert();
+  showAlert('save','Không lưu được dữ liệu'+(reason==='quota'?' vì bộ nhớ trình duyệt đã đầy':'')+'. Hãy tải bản sao lưu (.json) ngay, rồi xóa bớt công trình cũ.',
+    {icon:'download',label:'Tải bản sao lưu (.json)',run:downloadBackup});
+});
+if(Store.backend!=='indexeddb')showAlert('backend','Trình duyệt không mở được IndexedDB nên đang lưu tạm bằng localStorage (dung lượng nhỏ). Nên tải bản sao lưu (.json) thường xuyên.');
+
+/* ---------- sao chép danh sách mục còn tồn (gửi người KT) ---------- */
+const ISSUES=['差異有','要相談','△','修正'];
+function pendingReport(){
+  const rnd=isRounds(active),lines=[];
+  let n=0;
+  for(const ex of panel().querySelectorAll((onlyMine()?'.exhibit.me':'.exhibit')+'.has-pending')){
+    const step=stepMap.get(ex.dataset.sid);
+    const rows=[...ex.querySelectorAll('.item.pending')].map(el=>{
+      const id=el.dataset.id;
+      return {it:step.topic.items.find(i=>i.key===el.dataset.key),v:rnd?lastOf(results(id)):S[id],memo:S[id+':memo']};
+    }).sort((a,b)=>ISSUES.includes(b.v)-ISSUES.includes(a.v));
+    lines.push('','■ '+(rnd?'Bước '+step.number:step.number)+' · '+step.vi+(step.ja?' / '+step.ja:''));
+    for(const {it,v,memo} of rows){
+      n++;
+      lines.push(' - ['+(v||'chưa làm')+'] '+it.vi+(it.ja?' / '+it.ja:''));
+      if(memo)lines.push('   Ghi chú: '+memo.trim().replace(/\s*\n\s*/g,' · '));
+    }
+  }
+  const head=`【${Store.currentProject().name}】${tabs[active].textContent} · ${new Date().toLocaleDateString('vi-VN')} · Tiến độ ${document.getElementById('pct').textContent} (${document.getElementById('count').textContent})`;
+  return {n,text:head+'\n'+lines.join('\n')};
+}
+async function copyText(value){
+  try{await navigator.clipboard.writeText(value);return true}catch{}
+  const ta=document.createElement('textarea');
+  ta.value=value;ta.style.cssText='position:fixed;opacity:0;pointer-events:none';
+  document.body.append(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}
+  ta.remove();return ok;
+}
+document.getElementById('copyPending').onclick=async()=>{
+  const {n,text}=pendingReport();
+  if(!n)return showToast('Không còn mục tồn trong tab này');
+  showToast(await copyText(text)?`Đã sao chép ${n} mục còn tồn. Dán vào tin nhắn gửi người KT.`:'Không sao chép được: trình duyệt chặn quyền clipboard.');
+};
+
+/* ---------- công trình ---------- */
+const projName=document.getElementById('projName');
+projName.textContent=Store.currentProject().name;
+const pjDialog=document.getElementById('projects'),pjList=document.getElementById('pjList');
+const fmtDate=t=>new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+/* Đổi công trình: chờ ghi xong rồi tải lại trang để toàn bộ UI dùng dữ liệu mới. */
+async function reloadAfter(ok=true){
+  if(ok&&await Store.flush())return location.reload();
+  alert('Không lưu được thay đổi. Hãy thử lại.');
+}
+function renderProjects(){
+  const list=Store.projects(),single=list.length<2;
+  pjList.innerHTML=list.map(p=>`<li class="pj-row${p.current?' current':''}" data-pj="${p.id}">
+    <span class="pj-name"><b>${esc(p.name)}</b><small>${p.current?'Đang mở · ':''}Cập nhật ${fmtDate(p.updated)}</small></span>
+    <span class="igroup sm" role="group" aria-label="${esc(p.name)}">${p.current?'':iconBtn('enter','Mở công trình “'+p.name+'”','data-pj-act="open"')}${iconBtn('edit','Đổi tên “'+p.name+'”','data-pj-act="rename"')}${iconBtn('trash',single?'Không xóa được công trình duy nhất':'Xóa “'+p.name+'”','data-pj-act="delete"'+(single?' disabled':''),'danger')}</span>
+  </li>`).join('');
+}
+document.getElementById('projectsBtn').onclick=()=>{renderProjects();pjDialog.showModal()};
+document.getElementById('pjClose').onclick=()=>pjDialog.close();
+pjList.onclick=e=>{
+  const b=e.target.closest('[data-pj-act]');if(!b)return;
+  const id=b.closest('[data-pj]').dataset.pj,p=Store.projects().find(x=>x.id===id);
+  const act=b.dataset.pjAct;
+  if(act==='open')return reloadAfter(Store.switchProject(id));
+  if(act==='rename')return openEditor('Đổi tên công trình',[{name:'name',label:'Tên công trình',required:true,max:120,value:p.name}],data=>{
+    Store.renameProject(id,data.name);
+    if(p.current)projName.textContent=Store.currentProject().name;
+    renderProjects();
+  });
+  if(act==='delete'){
+    if(!confirm(`Xóa công trình “${p.name}”?\nToàn bộ kết quả, ghi chú và nội dung đã chỉnh của công trình này sẽ bị xóa, không hoàn tác được. Nên tải bản sao lưu (.json) trước.`))return;
+    const ok=Store.deleteProject(id);
+    if(p.current)return reloadAfter(ok);
+    renderProjects();
+  }
+};
+document.getElementById('pjNew').onclick=()=>openEditor('Công trình mới',[
+  {name:'name',label:'Tên công trình',required:true,max:120},
+  {name:'from',label:'Nội dung checklist',type:'radio',value:'current',options:[['current','Chép từ công trình đang mở'],['default','Nội dung gốc']]}
+],data=>reloadAfter(!!Store.createProject(data.name,data.from!=='default')),
+'Công trình mới bắt đầu với tiến độ trống. “Chép từ công trình đang mở” giữ lại các chủ đề, mục và việc cần làm đã thêm.');
+
+/* ---------- sao lưu / khôi phục ---------- */
+function downloadBackup(){
+  download(new Blob([JSON.stringify(Store.exportBackup())],{type:'application/json'}),'SiTECH3D_backup_'+fileStamp()+'.json');
+}
+document.getElementById('pjBackup').onclick=downloadBackup;
+const backupFile=document.getElementById('backupFile');
+document.getElementById('pjRestore').onclick=()=>backupFile.click();
+backupFile.onchange=async()=>{
+  const file=backupFile.files[0];backupFile.value='';
+  if(!file)return;
+  try{
+    const obj=JSON.parse(await file.text());
+    const list=Store.readBackup(obj);
+    const add=list.filter(p=>!p.exists),replace=list.filter(p=>p.exists);
+    const lines=[
+      ...(add.length?['Thêm mới:',...add.map(p=>'  • '+p.name)]:[]),
+      ...(replace.length?['Thay thế (ghi đè dữ liệu đang có trên máy):',...replace.map(p=>'  • '+p.name)]:[])
+    ];
+    if(!confirm(`Khôi phục ${list.length} công trình từ file sao lưu?\n\n${lines.join('\n')}\n\nCác công trình khác trên máy giữ nguyên.`))return;
+    reloadAfter(Store.importBackup(obj));
+  }catch(err){alert('Không thể khôi phục. '+(err instanceof SyntaxError?'File không đúng định dạng JSON.':err.message))}
 };
 </script>
 </body>

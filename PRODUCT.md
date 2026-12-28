@@ -16,8 +16,12 @@ A bilingual step-by-step checklist derived from two company Excel sheets: 図面
 Used alongside SiTECH 3D and A納図, with plan (平面図), profile (縦断図), cross-section (横断図) and development (展開図) drawings. Workflow per step: 作成 → 自己チェック → 確認依頼, then the checker marks items and the creator fixes △ items.
 
 ## Capabilities and Constraints
-- Static HTML (`checklist.html`), no build step; progress saved in browser localStorage per machine.
-- Data layers: `assets/checklist-data.js` (default content + schema), `assets/checklist-store.js` (CRUD, persistence, migration, Excel mapping), UI in `checklist.html`.
+- Static HTML (`checklist.html`), no build step; data saved per machine in browser IndexedDB as one record (falls back to localStorage if IndexedDB is unavailable).
+- Data layers: `assets/checklist-data.js` (default content + schema), `assets/checklist-legacy-text.js` (old default Vietnamese text, for upgrading saved content), `assets/checklist-store.js` (CRUD, persistence, migration, projects, backup, undo, Excel mapping), UI in `checklist.html`.
+- Multiple projects (công trình) per machine, each with its own content and progress; switch / create / rename / delete from the folder button.
+- Full backup / restore as `.json` (all projects, including custom topics and todos). Excel export only carries what fits the company template.
+- Data safety: write conflicts between browser tabs are detected (a stale tab stops saving and asks to reload); save failures show a banner with a backup button; deletes and resets can be undone from a toast.
+- "Pending only" filter shows items not yet done or with issues; the copy button builds a plain-text list (issues first, with memos) to paste to the checker.
 - Edit mode: add/edit/delete/reorder topics and items; per-item todos. User-created topics are not exported to the Excel templates.
 - Drawing-check items use status values 〇 / 差異有 / 要相談 / - (matching the Excel チェック column).
 - Data items: checkbox plus 対象外 (not applicable) toggle.
