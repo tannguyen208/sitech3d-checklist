@@ -270,10 +270,12 @@ const LEGACY_TEXT={
  },
  "1-0-0": {
   "vi": [
-   "Tọa độ mốc khớp tài liệu tham chiếu"
+   "Tọa độ mốc khớp tài liệu tham chiếu",
+   "Tọa độ mốc khớp với tài liệu tham chiếu"
   ],
   "tip": [
-   "Nhập tay thì càng phải kiểm kỹ"
+   "Nhập tay thì càng phải kiểm kỹ",
+   "Đặc biệt cẩn thận khi nhập tay"
   ],
   "group": [
    "基準点 Mốc khống chế"
@@ -285,7 +287,8 @@ const LEGACY_TEXT={
  },
  "1-0-1": {
   "vi": [
-   "Tên công trường / tên tuyến ≤ 15 ký tự (nên ≤ 10)"
+   "Tên công trường / tên tuyến ≤ 15 ký tự (nên ≤ 10)",
+   "Tên công trường và tên tuyến không quá 15 ký tự (nên ≤ 10)"
   ],
   "group": [
    "線形 Tuyến"
@@ -297,15 +300,20 @@ const LEGACY_TEXT={
  },
  "1-0-2": {
   "vi": [
-   "Lập tuyến từ yếu tố ngay trước đến ngay sau phạm vi thi công"
+   "Lập tuyến từ yếu tố ngay trước đến ngay sau phạm vi thi công",
+   "Lập tuyến từ yếu tố ngay trước đến yếu tố ngay sau phạm vi thi công"
   ],
   "memoHint": [
    "Phạm vi thi công · yếu tố tuyến đầu và cuối đã lập"
+  ],
+  "tip": [
+   "Không có bản vẽ thì không bắt buộc"
   ]
  },
  "1-0-3": {
   "vi": [
-   "Bán kính R, thông số A nhập vào khớp bảng tính tuyến / trắc dọc"
+   "Bán kính R, thông số A nhập vào khớp bảng tính tuyến / trắc dọc",
+   "Bán kính R và thông số A đã nhập khớp với bảng tính tuyến, trắc dọc"
   ],
   "memoHint": [
    "Đoạn cong · R, A đã nhập · bảng tính hoặc tờ trắc dọc dùng để so",
@@ -314,16 +322,19 @@ const LEGACY_TEXT={
  },
  "1-0-4": {
   "vi": [
-   "Đối chiếu tọa độ chính của các yếu tố tuyến và cọc trong kết quả tính với bảng tính hoặc bản vẽ tuyến. Sai số trong phạm vi ±1 mm"
+   "Đối chiếu tọa độ chính của các yếu tố tuyến và cọc trong kết quả tính với bảng tính hoặc bản vẽ tuyến. Sai số trong phạm vi ±1 mm",
+   "Tọa độ yếu tố tuyến và cọc trong kết quả tính khớp với bảng tính tuyến hoặc bản vẽ tuyến (sai số ≤ ±1 mm)"
   ],
   "memoHint": [
    "Nguồn đối chiếu · yếu tố hoặc cọc có sai số lớn nhất · sai số (mm)",
-   "Sai số lớn nhất (mm) · tại yếu tố / cọc nào"
+   "Sai số lớn nhất (mm) · tại yếu tố / cọc nào",
+   "Tài liệu đối chiếu · yếu tố hoặc cọc có sai số lớn nhất · sai số (mm)"
   ]
  },
  "1-0-5": {
   "vi": [
-   "Dùng 線形確認: tuyến trùng với bình đồ"
+   "Dùng 線形確認: tuyến trùng với bình đồ",
+   "Tuyến trùng khớp với bình đồ khi kiểm bằng 線形確認"
   ],
   "memoHint": [
    "Tờ bình đồ · đoạn tuyến đã chồng kiểm bằng 線形確認 · mức độ trùng khớp"
@@ -331,7 +342,8 @@ const LEGACY_TEXT={
  },
  "1-0-6": {
   "vi": [
-   "Tên cọc khớp bản vẽ thiết kế & bảng tính tuyến"
+   "Tên cọc khớp bản vẽ thiết kế & bảng tính tuyến",
+   "Tên cọc khớp với bản vẽ thiết kế và bảng tính tuyến"
   ],
   "group": [
    "測点名 Tên cọc"
@@ -342,15 +354,20 @@ const LEGACY_TEXT={
  },
  "1-0-7": {
   "tip": [
-   "Có trường hợp không làm được"
+   "Có trường hợp không làm được",
+   "Có trường hợp phần mềm không làm được"
   ],
   "memoHint": [
    "Quy ước đặt tên cọc · một tên mẫu · ngoại lệ (nếu có)"
+  ],
+  "vi": [
+   "Định dạng tên cọc thống nhất (2NO, KNO…)"
   ]
  },
  "1-0-8": {
   "vi": [
-   "Tên cọc tại từng điểm chủ yếu (yếu tố) khớp"
+   "Tên cọc tại từng điểm chủ yếu (yếu tố) khớp",
+   "Tên cọc tại các điểm chủ yếu của tuyến khớp với tài liệu"
   ],
   "memoHint": [
    "Điểm chủ yếu · tên cọc trên tài liệu và trong dữ liệu"
@@ -358,7 +375,8 @@ const LEGACY_TEXT={
  },
  "1-0-9": {
   "vi": [
-   "Đường cong tròn đơn: tên cọc chủ yếu (SP hay MC) đúng"
+   "Đường cong tròn đơn: tên cọc chủ yếu (SP hay MC) đúng",
+   "Đường cong tròn đơn: tên cọc chủ yếu (SP hoặc MC) khớp với tài liệu"
   ],
   "memoHint": [
    "Đường cong đơn · tên cọc SP hoặc MC theo bản vẽ và trong dữ liệu"
@@ -366,7 +384,8 @@ const LEGACY_TEXT={
  },
  "1-0-10": {
   "vi": [
-   "Đã đặt Break (đứt lý trình) ở chỗ cần, tên cọc khớp bản vẽ"
+   "Đã đặt Break (đứt lý trình) ở chỗ cần, tên cọc khớp bản vẽ",
+   "Đã đặt đứt lý trình (Break) đúng vị trí, tên cọc khớp với bản vẽ"
   ],
   "group": [
    "ブレーキ Đứt lý trình"
@@ -378,7 +397,8 @@ const LEGACY_TEXT={
  },
  "1-0-11": {
   "vi": [
-   "Không nhầm cọc bên phải / trái (±), kể cả tên cọc"
+   "Không nhầm cọc bên phải / trái (±), kể cả tên cọc",
+   "Không nhầm cọc bên trái / bên phải (±), kể cả tên cọc"
   ],
   "group": [
    "堰堤 Đập (đập ổn định lòng / tường đứng)"
@@ -399,10 +419,12 @@ const LEGACY_TEXT={
  },
  "1-2-0": {
   "vi": [
-   "Lập từ điểm đổi dốc trước đến sau phạm vi thi công"
+   "Lập từ điểm đổi dốc trước đến sau phạm vi thi công",
+   "Lập từ điểm đổi dốc ngay trước đến ngay sau phạm vi thi công"
   ],
   "tip": [
-   "Có đường cong đứng thì lấy trọn đoạn đó. Không có bản vẽ thì không bắt buộc"
+   "Có đường cong đứng thì lấy trọn đoạn đó. Không có bản vẽ thì không bắt buộc",
+   "Có đường cong đứng thì lấy trọn cả đường cong. Không có bản vẽ thì không bắt buộc"
   ],
   "memoHint": [
    "Điểm đổi dốc đầu và cuối đã lập · phạm vi đường cong đứng (nếu có)"
@@ -410,7 +432,8 @@ const LEGACY_TEXT={
  },
  "1-2-1": {
   "vi": [
-   "Số liệu điểm đổi dốc & đường cong đứng nhập đúng"
+   "Số liệu điểm đổi dốc & đường cong đứng nhập đúng",
+   "Số liệu điểm đổi dốc và đường cong đứng nhập đúng"
   ],
   "memoHint": [
    "Lý trình và cao độ điểm đổi dốc · thông số đường cong đứng đã nhập"
@@ -418,7 +441,8 @@ const LEGACY_TEXT={
  },
  "1-2-2": {
   "vi": [
-   "Điểm đổi dốc đã tính tới Break (đứt lý trình)"
+   "Điểm đổi dốc đã tính tới Break (đứt lý trình)",
+   "Điểm đổi dốc đã tính đến đứt lý trình (Break)"
   ],
   "memoHint": [
    "Vị trí Break · lý trình điểm đổi dốc sau khi tính đứt lý trình"
@@ -426,10 +450,12 @@ const LEGACY_TEXT={
  },
  "1-2-3": {
   "vi": [
-   "Dùng 計画高確認: cao độ thiết kế tính ra = số trên trắc dọc"
+   "Dùng 計画高確認: cao độ thiết kế tính ra = số trên trắc dọc",
+   "Cao độ thiết kế tính ra khớp với trắc dọc (kiểm bằng 計画高確認)"
   ],
   "tip": [
-   "Phần mềm không làm được thì so bằng mắt"
+   "Phần mềm không làm được thì so bằng mắt",
+   "Phần mềm không kiểm được thì so bằng mắt"
   ],
   "memoHint": [
    "Cọc · cao độ tính và cao độ trên trắc dọc (m) · cách kiểm",
@@ -438,10 +464,12 @@ const LEGACY_TEXT={
  },
  "1-2-4": {
   "vi": [
-   "Điểm đổi siêu cao & mở rộng khớp trắc dọc"
+   "Điểm đổi siêu cao & mở rộng khớp trắc dọc",
+   "Điểm đổi siêu cao và điểm mở rộng khớp với trắc dọc"
   ],
   "tip": [
-   "Hay lệch nhẹ → kẻ đường dóng đứng tại điểm thay đổi để so"
+   "Hay lệch nhẹ → kẻ đường dóng đứng tại điểm thay đổi để so",
+   "Hay bị lệch nhẹ → kẻ đường dóng thẳng đứng tại điểm thay đổi để so"
   ],
   "memoHint": [
    "Điểm đổi siêu cao hoặc mở rộng · lý trình trên trắc dọc và trong dữ liệu",
@@ -472,10 +500,12 @@ const LEGACY_TEXT={
  },
  "1-4-0": {
   "vi": [
-   "Kích thước, độ dốc từng lớp thiết kế khớp trắc ngang"
+   "Kích thước, độ dốc từng lớp thiết kế khớp trắc ngang",
+   "Kích thước và độ dốc từng lớp thiết kế khớp với trắc ngang"
   ],
   "tip": [
-   "Chỗ nào có ghi số là bắt buộc kiểm"
+   "Chỗ nào có ghi số là bắt buộc kiểm",
+   "Bắt buộc kiểm tại mọi chỗ có ghi số"
   ],
   "memoHint": [
    "Cọc mẫu · lớp thiết kế · kích thước và độ dốc đã đối chiếu",
@@ -484,10 +514,12 @@ const LEGACY_TEXT={
  },
  "1-4-1": {
   "vi": [
-   "Khớp số liệu bản vẽ kết cấu"
+   "Khớp số liệu bản vẽ kết cấu",
+   "Kích thước khớp với bản vẽ kết cấu"
   ],
   "tip": [
-   "Hình vẽ và kích thước ghi khác nhau → hỏi"
+   "Hình vẽ và kích thước ghi khác nhau → hỏi",
+   "Hình vẽ và số ghi khác nhau → hỏi lại"
   ],
   "memoHint": [
    "Cọc mẫu · chi tiết kết cấu · kích thước trên bản vẽ và trong dữ liệu"
@@ -495,17 +527,25 @@ const LEGACY_TEXT={
  },
  "1-4-2": {
   "memoHint": [
-   "Cọc mẫu · lớp · điểm làm chuẩn · khoảng cách ngang và chênh cao (m)"
+   "Cọc mẫu · lớp · điểm làm chuẩn · khoảng cách ngang và chênh cao (m)",
+   "Cọc mẫu · lớp · điểm chuẩn · khoảng cách ngang, chênh cao (m)"
+  ],
+  "vi": [
+   "Vị trí từng lớp (khoảng cách ngang, chênh cao) đúng"
   ]
  },
  "1-4-3": {
   "memoHint": [
    "Cọc mẫu · các lớp theo thiết kế và các lớp đã lập"
+  ],
+  "vi": [
+   "Không thừa, không thiếu lớp thiết kế"
   ]
  },
  "1-4-4": {
   "vi": [
-   "Cao độ hình dạng = cao độ ghi chú trên trắc ngang"
+   "Cao độ hình dạng = cao độ ghi chú trên trắc ngang",
+   "Cao độ hình dạng khớp với cao độ ghi trên trắc ngang"
   ],
   "memoHint": [
    "Cọc mẫu · điểm kiểm · cao độ hình dạng và ghi chú trắc ngang (m)"
@@ -513,7 +553,8 @@ const LEGACY_TEXT={
  },
  "1-4-5": {
   "vi": [
-   "Cao độ hình dạng = ghi chú trên khai triển / trắc dọc đáy cống"
+   "Cao độ hình dạng = ghi chú trên khai triển / trắc dọc đáy cống",
+   "Cao độ hình dạng khớp với cao độ ghi trên khai triển, trắc dọc đáy cống"
   ],
   "memoHint": [
    "Cọc mẫu · tờ khai triển hoặc trắc dọc đáy cống · cao độ ghi và đã lập (m)"
@@ -521,10 +562,12 @@ const LEGACY_TEXT={
  },
  "1-4-6": {
   "vi": [
-   "MC/MG: mặt thẳng đứng đã cho nghiêng 10mm ở「水平長」"
+   "MC/MG: mặt thẳng đứng đã cho nghiêng 10mm ở「水平長」",
+   "Mặt thẳng đứng đã cho nghiêng 10 mm ở 「水平長」 (dữ liệu MC/MG)"
   ],
   "memoHint": [
-   "Cọc mẫu · mặt đứng đã chỉnh · giá trị 水平長 (mm)"
+   "Cọc mẫu · mặt đứng đã chỉnh · giá trị 水平長 (mm)",
+   "Cọc mẫu · mặt đứng · giá trị 水平長 (mm)"
   ]
  },
  "1-6": {
@@ -539,10 +582,12 @@ const LEGACY_TEXT={
  },
  "1-6-0": {
   "vi": [
-   "Lớp bổ sung / lớp thay đổi: kích thước, độ dốc khớp trắc ngang"
+   "Lớp bổ sung / lớp thay đổi: kích thước, độ dốc khớp trắc ngang",
+   "Kích thước và độ dốc của lớp thêm mới, lớp thay đổi khớp với trắc ngang"
   ],
   "tip": [
-   "Bắt buộc kiểm tra tại những vị trí có ghi số. Lớp bổ sung = lớp thêm sau bước 1 cọc. Lớp thay đổi = hình dạng đổi theo từng cọc (lớp mặt có siêu cao/mở rộng, tường chắn, rãnh dốc tự do…)"
+   "Bắt buộc kiểm tra tại những vị trí có ghi số. Lớp bổ sung = lớp thêm sau bước 1 cọc. Lớp thay đổi = hình dạng đổi theo từng cọc (lớp mặt có siêu cao/mở rộng, tường chắn, rãnh dốc tự do…)",
+   "Bắt buộc kiểm tại mọi chỗ có ghi số. Lớp thêm mới: lớp thêm sau bước mẫu 1 cọc. Lớp thay đổi: lớp đổi hình dạng theo từng cọc (lớp mặt có siêu cao / mở rộng, tường chắn, rãnh độ dốc tự do…)"
   ],
   "memoHint": [
    "Cọc · lớp bổ sung hoặc thay đổi · kích thước và độ dốc đã kiểm"
@@ -550,10 +595,12 @@ const LEGACY_TEXT={
  },
  "1-6-1": {
   "vi": [
-   "Khớp bản vẽ kết cấu"
+   "Khớp bản vẽ kết cấu",
+   "Kích thước khớp với bản vẽ kết cấu"
   ],
   "tip": [
-   "Hình vẽ và kích thước ghi khác nhau → hỏi"
+   "Hình vẽ và kích thước ghi khác nhau → hỏi",
+   "Hình vẽ và số ghi khác nhau → hỏi lại"
   ],
   "memoHint": [
    "Cọc · lớp đã thay đổi hoặc bổ sung · kích thước theo chi tiết kết cấu và đã lập"
@@ -561,7 +608,8 @@ const LEGACY_TEXT={
  },
  "1-6-2": {
   "vi": [
-   "Khoảng cách ngang, chênh cao của lớp bổ sung / thay đổi đúng"
+   "Khoảng cách ngang, chênh cao của lớp bổ sung / thay đổi đúng",
+   "Vị trí lớp thêm mới, lớp thay đổi (khoảng cách ngang, chênh cao) đúng"
   ],
   "memoHint": [
    "Cọc · lớp bổ sung hoặc thay đổi · khoảng cách ngang và chênh cao (m)"
@@ -569,7 +617,8 @@ const LEGACY_TEXT={
  },
  "1-6-3": {
   "vi": [
-   "Không thừa, không thiếu lớp"
+   "Không thừa, không thiếu lớp",
+   "Không thừa, không thiếu lớp thiết kế"
   ],
   "memoHint": [
    "Mặt cắt tiêu chuẩn · danh sách lớp theo thiết kế và đã lập"
@@ -577,7 +626,8 @@ const LEGACY_TEXT={
  },
  "1-6-4": {
   "vi": [
-   "Cao độ = ghi chú trên trắc ngang"
+   "Cao độ = ghi chú trên trắc ngang",
+   "Cao độ hình dạng khớp với cao độ ghi trên trắc ngang"
   ],
   "memoHint": [
    "Cọc · lớp · cao độ đã lập và ghi chú trắc ngang (m)"
@@ -585,7 +635,8 @@ const LEGACY_TEXT={
  },
  "1-6-5": {
   "vi": [
-   "Cao độ = ghi chú trên khai triển / trắc dọc đáy cống"
+   "Cao độ = ghi chú trên khai triển / trắc dọc đáy cống",
+   "Cao độ hình dạng khớp với cao độ ghi trên khai triển, trắc dọc đáy cống"
   ],
   "memoHint": [
    "Cọc · hạng mục · cao độ đã lập và ghi trên khai triển hoặc trắc dọc đáy cống (m)"
@@ -593,10 +644,12 @@ const LEGACY_TEXT={
  },
  "1-6-6": {
   "vi": [
-   "MC/MG: mặt đứng nghiêng 10mm ở「水平長」"
+   "MC/MG: mặt đứng nghiêng 10mm ở「水平長」",
+   "Mặt thẳng đứng đã cho nghiêng 10 mm ở 「水平長」 (dữ liệu MC/MG)"
   ],
   "memoHint": [
-   "Mặt cắt tiêu chuẩn · lớp có mặt đứng · giá trị 水平長 (mm)"
+   "Mặt cắt tiêu chuẩn · lớp có mặt đứng · giá trị 水平長 (mm)",
+   "Mặt cắt · lớp có mặt đứng · giá trị 水平長 (mm)"
   ]
  },
  "1-8": {
@@ -623,7 +676,8 @@ const LEGACY_TEXT={
  },
  "1-8-0": {
   "vi": [
-   "Hình dạng tại cọc bổ sung khớp nhau (kích thước, độ dốc)"
+   "Hình dạng tại cọc bổ sung khớp nhau (kích thước, độ dốc)",
+   "Hình dạng tại cọc bổ sung (kích thước, độ dốc) liên tục với các cọc lân cận"
   ],
   "group": [
    "計画層 Lớp thiết kế"
@@ -635,11 +689,15 @@ const LEGACY_TEXT={
  "1-8-1": {
   "memoHint": [
    "Cọc hoặc đoạn tuyến · 横断種別 đã chọn · căn cứ lựa chọn"
+  ],
+  "vi": [
+   "Loại mặt cắt (横断種別) đặt đúng"
   ]
  },
  "1-8-2": {
   "vi": [
-   "Vị trí (khoảng cách ngang, chênh cao) đúng"
+   "Vị trí (khoảng cách ngang, chênh cao) đúng",
+   "Vị trí từng hình dạng (khoảng cách ngang, chênh cao) đúng"
   ],
   "memoHint": [
    "Cọc bổ sung · điểm làm chuẩn · khoảng cách ngang và chênh cao (m)"
@@ -647,10 +705,12 @@ const LEGACY_TEXT={
  },
  "1-8-3": {
   "vi": [
-   "Điểm đặc trưng đã nối với nhau (xem ở TS出来形設定)"
+   "Điểm đặc trưng đã nối với nhau (xem ở TS出来形設定)",
+   "Điểm cấu thành của các hình dạng đã được nối với nhau (kiểm trong TS出来形設定)"
   ],
   "tip": [
-   "Mặt cắt W: hình dạng giống nhau thì phải nối"
+   "Mặt cắt W: hình dạng giống nhau thì phải nối",
+   "Với mặt cắt kép (W), các hình dạng giống nhau phải được nối"
   ],
   "group": [
    "構成点 Điểm đặc trưng mặt cắt"
@@ -661,7 +721,8 @@ const LEGACY_TEXT={
  },
  "1-8-4": {
   "vi": [
-   "Vuông góc với mái taluy và các hình dạng khác"
+   "Vuông góc với mái taluy và các hình dạng khác",
+   "Hình dạng vuông góc với mái taluy và các hình dạng khác"
   ],
   "memoHint": [
    "Cọc · mái taluy hoặc bộ phận đã kiểm · kết quả kiểm tra vuông góc"
@@ -669,10 +730,12 @@ const LEGACY_TEXT={
  },
  "1-8-5": {
   "vi": [
-   "Đã tạo cọc tại chỗ đổi hình dạng trên bình đồ"
+   "Đã tạo cọc tại chỗ đổi hình dạng trên bình đồ",
+   "Đã tạo cọc tại các chỗ đổi hình dạng trên bình đồ"
   ],
   "tip": [
-   "VD: bề rộng lớp mặt đổi tại hố ga thu nước → phải thêm cọc"
+   "VD: bề rộng lớp mặt đổi tại hố ga thu nước → phải thêm cọc",
+   "VD: bề rộng lớp mặt thay đổi tại hố ga thu nước → phải thêm cọc"
   ],
   "memoHint": [
    "Cọc đã thêm tại chỗ đổi hình dạng · lý do"
@@ -680,7 +743,8 @@ const LEGACY_TEXT={
  },
  "1-8-6": {
   "vi": [
-   "Cọc thay đổi khớp ghi chú trên bình đồ"
+   "Cọc thay đổi khớp ghi chú trên bình đồ",
+   "Cọc tại chỗ thay đổi khớp với ghi chú trên bình đồ"
   ],
   "memoHint": [
    "Vị trí thay đổi · tên cọc ghi trên bình đồ và trong dữ liệu"
@@ -688,10 +752,12 @@ const LEGACY_TEXT={
  },
  "1-8-7": {
   "vi": [
-   "Xem 3D: hình dạng không bất thường"
+   "Xem 3D: hình dạng không bất thường",
+   "Xem 3D: hình dạng không có chỗ bất thường"
   ],
   "tip": [
-   "VD mái taluy bị trượt lùi đột ngột — thực tế không thi công vậy → chụp, báo và hỏi khách hàng"
+   "VD mái taluy bị trượt lùi đột ngột — thực tế không thi công vậy → chụp, báo và hỏi khách hàng",
+   "VD: mái taluy bị thụt lùi đột ngột, thực tế không thi công như vậy → chụp ảnh, báo cáo và hỏi khách hàng"
   ],
   "group": [
    "3D・勾配"
@@ -703,7 +769,8 @@ const LEGACY_TEXT={
  },
  "1-8-8": {
   "vi": [
-   "Độ dốc hình dạng = kết quả tính trắc dọc"
+   "Độ dốc hình dạng = kết quả tính trắc dọc",
+   "Độ dốc hình dạng khớp với kết quả tính trắc dọc"
   ],
   "memoHint": [
    "Đoạn giữa hai cọc · độ dốc hình dạng và độ dốc tính từ trắc dọc"
@@ -711,7 +778,8 @@ const LEGACY_TEXT={
  },
  "1-8-9": {
   "vi": [
-   "Đã tạo cọc tại điểm đổi siêu cao / mở rộng"
+   "Đã tạo cọc tại điểm đổi siêu cao / mở rộng",
+   "Đã tạo cọc tại điểm đổi siêu cao và điểm đổi mở rộng"
   ],
   "memoHint": [
    "Loại thay đổi (siêu cao hoặc mở rộng) · lý trình · cọc đã thêm"
@@ -719,7 +787,8 @@ const LEGACY_TEXT={
  },
  "1-8-10": {
   "vi": [
-   "Cọc đổi hình dạng khớp bản vẽ khai triển"
+   "Cọc đổi hình dạng khớp bản vẽ khai triển",
+   "Cọc đổi hình dạng khớp với bản vẽ khai triển"
   ],
   "group": [
    "展開図 Khai triển"
@@ -730,10 +799,12 @@ const LEGACY_TEXT={
  },
  "1-8-11": {
   "vi": [
-   "Cao độ hình dạng = cao độ ghi chú khai triển"
+   "Cao độ hình dạng = cao độ ghi chú khai triển",
+   "Cao độ hình dạng khớp với cao độ ghi trên khai triển"
   ],
   "tip": [
-   "Không có ghi chú vẫn phải kiểm điểm thay đổi"
+   "Không có ghi chú vẫn phải kiểm điểm thay đổi",
+   "Dù không có cao độ ghi vẫn phải kiểm tại điểm thay đổi"
   ],
   "memoHint": [
    "Cọc đổi hình dạng · cao độ đã lập (m) · cao độ ghi trên khai triển (nếu có)"
@@ -741,18 +812,23 @@ const LEGACY_TEXT={
  },
  "1-8-12": {
   "vi": [
-   "Đã kiểm cao độ trong đoạn đường cong đứng"
+   "Đã kiểm cao độ trong đoạn đường cong đứng",
+   "Đã kiểm cao độ của hình dạng trong đoạn đường cong đứng"
   ],
   "group": [
    "バーチカル・折れ点"
   ],
   "memoHint": [
    "Phạm vi đường cong đứng · cọc và cao độ đã kiểm · điều chỉnh (nếu có)"
+  ],
+  "tip": [
+   "Công trình trên cùng tuyến có thể bị kéo theo đường cong đứng → thêm cọc, sửa cao độ móng…"
   ]
  },
  "1-8-13": {
   "vi": [
-   "Đã tạo cọc trước và sau điểm gãy"
+   "Đã tạo cọc trước và sau điểm gãy",
+   "Đã tạo cọc ngay trước và ngay sau điểm gãy"
   ],
   "memoHint": [
    "Lý trình điểm gãy · tên cọc đã tạo ngay trước và sau"
@@ -761,25 +837,32 @@ const LEGACY_TEXT={
  "1-8-14": {
   "memoHint": [
    "Điểm gãy · lớp đã xem · kết quả kiểm tra xoắn giữa hai cọc"
+  ],
+  "vi": [
+   "Hình dạng tại điểm gãy không bị xoắn"
   ]
  },
  "1-8-15": {
   "vi": [
-   "Tạo cọc cách 10mm, KHÔNG dùng mặt cắt W"
+   "Tạo cọc cách 10mm, KHÔNG dùng mặt cắt W",
+   "Tạo hai cọc cách nhau 10 mm, KHÔNG dùng mặt cắt kép (W)"
   ],
   "group": [
    "MC/MG"
   ],
   "memoHint": [
-   "Cặp cọc thay cho mặt cắt W · khoảng cách thực tế giữa hai cọc (mm)"
+   "Cặp cọc thay cho mặt cắt W · khoảng cách thực tế giữa hai cọc (mm)",
+   "Cặp cọc thay cho mặt cắt W · khoảng cách thực tế (mm)"
   ]
  },
  "1-8-16": {
   "vi": [
-   "Mặt đứng nghiêng 10mm ở「水平長」"
+   "Mặt đứng nghiêng 10mm ở「水平長」",
+   "Mặt thẳng đứng đã cho nghiêng 10 mm ở 「水平長」"
   ],
   "memoHint": [
-   "Cọc · lớp có mặt đứng · giá trị 水平長 sau khi chỉnh (mm)"
+   "Cọc · lớp có mặt đứng · giá trị 水平長 sau khi chỉnh (mm)",
+   "Cọc · lớp có mặt đứng · giá trị 水平長 (mm)"
   ]
  }
 };

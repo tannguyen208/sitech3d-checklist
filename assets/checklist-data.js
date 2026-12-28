@@ -322,16 +322,16 @@ const DEFAULT_CONTENT={
      "items": [
       {
        "key": "0",
-       "vi": "Tọa độ mốc khớp với tài liệu tham chiếu",
+       "vi": "Đối chiếu tọa độ từng mốc khống chế với tài liệu tham chiếu",
        "ja": "参照資料の基準点座標と一致しているか※手入力の場合は特に",
-       "tip": "Đặc biệt cẩn thận khi nhập tay",
+       "tip": "Kiểm tra kỹ các tọa độ nhập tay.",
        "group": "基準点 · Mốc khống chế",
        "todos": [],
        "memoHint": "Tên mốc · nguồn tọa độ · chênh lệch X, Y (mm)"
       },
       {
        "key": "1",
-       "vi": "Tên công trường và tên tuyến không quá 15 ký tự (nên ≤ 10)",
+       "vi": "Đặt tên công trường và tên tuyến tối đa 15 ký tự mỗi tên (khuyến nghị 10)",
        "ja": "現場名・路線名を15文字以内で作成(推奨10文字)しているか",
        "group": "線形 · Tuyến",
        "todos": [],
@@ -339,36 +339,36 @@ const DEFAULT_CONTENT={
       },
       {
        "key": "2",
-       "vi": "Lập tuyến từ yếu tố ngay trước đến yếu tố ngay sau phạm vi thi công",
+       "vi": "Lập tuyến từ yếu tố liền trước đến yếu tố liền sau phạm vi thi công",
        "ja": "施工範囲のひとつ前・ひとつ後の要素で作成する",
-       "tip": "Không có bản vẽ thì không bắt buộc",
+       "tip": "Không bắt buộc nếu không có bản vẽ.",
        "todos": [],
        "memoHint": "Phạm vi thi công · yếu tố tuyến đầu / cuối đã lập"
       },
       {
        "key": "3",
-       "vi": "Bán kính R và thông số A đã nhập khớp với bảng tính tuyến, trắc dọc",
+       "vi": "Đối chiếu bán kính R và tham số A đã nhập với bảng tính tuyến hoặc trắc dọc",
        "ja": "線形の入力数値(半径・パラメータ)は、線形計算書や縦断図と一致しているか",
        "todos": [],
        "memoHint": "Đường cong · R, A đã nhập · tài liệu dùng để so"
       },
       {
        "key": "4",
-       "vi": "Tọa độ yếu tố tuyến và cọc trong kết quả tính khớp với bảng tính tuyến hoặc bản vẽ tuyến (sai số ≤ ±1 mm)",
+       "vi": "So tọa độ chính của yếu tố tuyến và cọc đã tính với bảng tính hoặc bản vẽ tuyến (sai lệch trong ±1 mm)",
        "ja": "「計算結果の要素・測点座標」と「線形計算書や線形図」の主要座標が一致しているか(±1mm以内)",
        "todos": [],
-       "memoHint": "Tài liệu đối chiếu · yếu tố hoặc cọc có sai số lớn nhất · sai số (mm)"
+       "memoHint": "Nguồn đối chiếu · yếu tố hoặc cọc lệch nhiều nhất · chênh lệch (mm)"
       },
       {
        "key": "5",
-       "vi": "Tuyến trùng khớp với bình đồ khi kiểm bằng 線形確認",
+       "vi": "Dùng 線形確認 để đối chiếu tuyến với bình đồ",
        "ja": "SiTECH３D線形確認で平面図と線形が一致しているか",
        "todos": [],
        "memoHint": "Tờ bình đồ · đoạn tuyến đã kiểm · kết quả"
       },
       {
        "key": "6",
-       "vi": "Tên cọc khớp với bản vẽ thiết kế và bảng tính tuyến",
+       "vi": "Đối chiếu tên cọc đã tạo với bản vẽ thiết kế hoặc bảng tính tuyến",
        "ja": "作成した測点名が「設計図」や「線形計算書」と一致しているか",
        "group": "測点名 · Tên cọc",
        "todos": [],
@@ -376,29 +376,29 @@ const DEFAULT_CONTENT={
       },
       {
        "key": "7",
-       "vi": "Định dạng tên cọc thống nhất (2NO, KNO…)",
+       "vi": "Kiểm tra định dạng tên cọc theo hồ sơ (2NO, KNO…)",
        "ja": "測点名形式が一致するか(2NOやKNO)",
-       "tip": "Có trường hợp phần mềm không làm được",
+       "tip": "Phần mềm có thể không hỗ trợ một số định dạng.",
        "todos": [],
        "memoHint": "Quy ước tên cọc · tên mẫu · ngoại lệ (nếu có)"
       },
       {
        "key": "8",
-       "vi": "Tên cọc tại các điểm chủ yếu của tuyến khớp với tài liệu",
+       "vi": "Đối chiếu tên cọc tại các điểm chủ yếu của từng yếu tố tuyến",
        "ja": "各要素の測点名が一致するか",
        "todos": [],
        "memoHint": "Điểm chủ yếu · tên cọc trên tài liệu / trong dữ liệu"
       },
       {
        "key": "9",
-       "vi": "Đường cong tròn đơn: tên cọc chủ yếu (SP hoặc MC) khớp với tài liệu",
+       "vi": "Đối chiếu tên cọc giữa cung tròn đơn (SP hoặc MC) với hồ sơ",
        "ja": "単円の役杭名(SPかMC)が一致しているか",
        "todos": [],
        "memoHint": "Đường cong · tên cọc SP/MC trên bản vẽ / trong dữ liệu"
       },
       {
        "key": "10",
-       "vi": "Đã đặt đứt lý trình (Break) đúng vị trí, tên cọc khớp với bản vẽ",
+       "vi": "Đặt Break tại điểm đứt lý trình và so tên cọc với bản vẽ",
        "ja": "必要箇所にブレーキ設定をして、測点名が図面と一致しているか",
        "group": "ブレーキ · Đứt lý trình",
        "todos": [],
@@ -406,7 +406,7 @@ const DEFAULT_CONTENT={
       },
       {
        "key": "11",
-       "vi": "Không nhầm cọc bên trái / bên phải (±), kể cả tên cọc",
+       "vi": "Kiểm tra bên trái, bên phải, dấu ± và tên từng cọc",
        "ja": "右左(±)測点の間違いがないか(測点名も含む)",
        "group": "堰堤 · Đập (đập ổn định lòng sông, tường đứng)",
        "todos": [],
@@ -432,39 +432,39 @@ const DEFAULT_CONTENT={
      "items": [
       {
        "key": "0",
-       "vi": "Lập từ điểm đổi dốc ngay trước đến ngay sau phạm vi thi công",
+       "vi": "Lập trắc dọc từ điểm đổi dốc liền trước đến điểm liền sau phạm vi thi công",
        "ja": "施工範囲の前後縦断変化点で作成しているか",
-       "tip": "Có đường cong đứng thì lấy trọn cả đường cong. Không có bản vẽ thì không bắt buộc",
+       "tip": "Nếu có đường cong đứng, lấy trọn đường cong. Không bắt buộc nếu không có bản vẽ.",
        "todos": [],
        "memoHint": "Điểm đổi dốc đầu / cuối · phạm vi đường cong đứng (nếu có)"
       },
       {
        "key": "1",
-       "vi": "Số liệu điểm đổi dốc và đường cong đứng nhập đúng",
+       "vi": "Kiểm tra số liệu đã nhập cho điểm đổi dốc và đường cong đứng",
        "ja": "縦断変化点とバーチカルの入力内容は間違いないか",
        "todos": [],
        "memoHint": "Lý trình, cao độ điểm đổi dốc · thông số đường cong đứng"
       },
       {
        "key": "2",
-       "vi": "Điểm đổi dốc đã tính đến đứt lý trình (Break)",
+       "vi": "Kiểm tra lý trình điểm đổi dốc sau khi áp dụng Break",
        "ja": "ブレーキを加味した変化点になっているか",
        "todos": [],
        "memoHint": "Vị trí Break · lý trình điểm đổi dốc sau khi điều chỉnh"
       },
       {
        "key": "3",
-       "vi": "Cao độ thiết kế tính ra khớp với trắc dọc (kiểm bằng 計画高確認)",
+       "vi": "Dùng 計画高確認 để so cao độ thiết kế tính được với trắc dọc",
        "ja": "計画高確認にて計算結果と縦断図数値に相違が無いか確認",
-       "tip": "Phần mềm không kiểm được thì so bằng mắt",
+       "tip": "Nếu phần mềm không kiểm tra được, đối chiếu bằng mắt.",
        "todos": [],
        "memoHint": "Cọc · cao độ tính / trên trắc dọc (m) · cách kiểm"
       },
       {
        "key": "4",
-       "vi": "Điểm đổi siêu cao và điểm mở rộng khớp với trắc dọc",
+       "vi": "Đối chiếu các điểm thay đổi siêu cao và mở rộng với trắc dọc",
        "ja": "入力した片勾配や拡幅の変化点が縦断図と一致しているか",
-       "tip": "Hay bị lệch nhẹ → kẻ đường dóng thẳng đứng tại điểm thay đổi để so",
+       "tip": "Kẻ đường dóng đứng tại từng điểm thay đổi để phát hiện chênh lệch nhỏ.",
        "todos": [],
        "memoHint": "Điểm đổi siêu cao / mở rộng · lý trình trên trắc dọc / trong dữ liệu"
       }
@@ -488,54 +488,54 @@ const DEFAULT_CONTENT={
      "items": [
       {
        "key": "0",
-       "vi": "Kích thước và độ dốc từng lớp thiết kế khớp với trắc ngang",
+       "vi": "Đối chiếu kích thước và độ dốc từng lớp thiết kế với trắc ngang",
        "ja": "各計画層の形状(サイズ・勾配)が横断図の数値と一致しているか",
-       "tip": "Bắt buộc kiểm tại mọi chỗ có ghi số",
+       "tip": "Phải kiểm tra mọi vị trí có ghi số liệu.",
        "todos": [],
        "memoHint": "Cọc mẫu · lớp · kích thước, độ dốc đã đối chiếu"
       },
       {
        "key": "1",
-       "vi": "Kích thước khớp với bản vẽ kết cấu",
+       "vi": "So kích thước đã dựng với số liệu trên bản vẽ kết cấu",
        "ja": "構造図の数値と一致しているか",
-       "tip": "Hình vẽ và số ghi khác nhau → hỏi lại",
+       "tip": "Hỏi lại nếu hình vẽ khác kích thước ghi trên bản vẽ.",
        "todos": [],
        "memoHint": "Cọc mẫu · chi tiết kết cấu · kích thước trên bản vẽ / trong dữ liệu"
       },
       {
        "key": "2",
-       "vi": "Vị trí từng lớp (khoảng cách ngang, chênh cao) đúng",
+       "vi": "Kiểm tra vị trí từng lớp thiết kế theo CL và FH",
        "ja": "各計画層の位置(離れ・比高)が間違っていないか",
        "todos": [],
-       "memoHint": "Cọc mẫu · lớp · điểm chuẩn · khoảng cách ngang, chênh cao (m)"
+       "memoHint": "Cọc mẫu · lớp · điểm chuẩn · khoảng cách ngang và chênh cao (m)"
       },
       {
        "key": "3",
-       "vi": "Không thừa, không thiếu lớp thiết kế",
+       "vi": "Rà soát các lớp thiết kế để phát hiện lớp thừa hoặc thiếu",
        "ja": "作成した計画層に過不足がないか",
        "todos": [],
        "memoHint": "Cọc mẫu · lớp theo thiết kế / lớp đã lập"
       },
       {
        "key": "4",
-       "vi": "Cao độ hình dạng khớp với cao độ ghi trên trắc ngang",
+       "vi": "So cao độ đã dựng với cao độ ghi trên trắc ngang",
        "ja": "作成形状が横断図の旗揚げ高さと一致しているか",
        "todos": [],
        "memoHint": "Cọc mẫu · điểm kiểm · cao độ đã lập / ghi trên trắc ngang (m)"
       },
       {
        "key": "5",
-       "vi": "Cao độ hình dạng khớp với cao độ ghi trên khai triển, trắc dọc đáy cống",
+       "vi": "So cao độ đã dựng với số ghi trên bản vẽ khai triển và trắc dọc đáy cống",
        "ja": "作成形状が展開図・管底縦断図の旗揚げ高さと一致しているか",
        "todos": [],
        "memoHint": "Cọc mẫu · tờ bản vẽ · cao độ đã lập / ghi trên bản vẽ (m)"
       },
       {
        "key": "6",
-       "vi": "Mặt thẳng đứng đã cho nghiêng 10 mm ở 「水平長」 (dữ liệu MC/MG)",
+       "vi": "Với MC/MG, đặt 水平長 để cạnh đứng lệch ngang 10 mm",
        "ja": "垂直面は「水平長」に10mmの転びを付けているか",
        "todos": [],
-       "memoHint": "Cọc mẫu · mặt đứng · giá trị 水平長 (mm)"
+       "memoHint": "Cọc mẫu · cạnh đứng · độ lệch ngang tại 水平長 (mm)"
       }
      ],
      "review": {
@@ -557,54 +557,54 @@ const DEFAULT_CONTENT={
      "items": [
       {
        "key": "0",
-       "vi": "Kích thước và độ dốc của lớp thêm mới, lớp thay đổi khớp với trắc ngang",
+       "vi": "So kích thước và độ dốc của lớp mới hoặc lớp thay đổi với trắc ngang",
        "ja": "追加・変化する計画層の形状(サイズ・勾配)が横断図の数値と一致しているか ※数字がある箇所は必須",
-       "tip": "Bắt buộc kiểm tại mọi chỗ có ghi số. Lớp thêm mới: lớp thêm sau bước mẫu 1 cọc. Lớp thay đổi: lớp đổi hình dạng theo từng cọc (lớp mặt có siêu cao / mở rộng, tường chắn, rãnh độ dốc tự do…)",
+       "tip": "Phải kiểm tra mọi vị trí có ghi số liệu. Lớp mới là lớp thêm sau bước lập cọc mẫu. Lớp thay đổi có hình dạng khác nhau theo cọc, như mặt đường có siêu cao hoặc mở rộng, tường chắn, rãnh dốc tự do.",
        "todos": [],
        "memoHint": "Cọc · lớp · kích thước, độ dốc đã kiểm"
       },
       {
        "key": "1",
-       "vi": "Kích thước khớp với bản vẽ kết cấu",
+       "vi": "So kích thước đã dựng với số liệu trên bản vẽ kết cấu",
        "ja": "構造図の数値と一致しているか",
-       "tip": "Hình vẽ và số ghi khác nhau → hỏi lại",
+       "tip": "Hỏi lại nếu hình vẽ khác kích thước ghi trên bản vẽ.",
        "todos": [],
        "memoHint": "Cọc · lớp · kích thước trên bản vẽ kết cấu / đã lập"
       },
       {
        "key": "2",
-       "vi": "Vị trí lớp thêm mới, lớp thay đổi (khoảng cách ngang, chênh cao) đúng",
+       "vi": "Kiểm tra khoảng cách ngang và chênh cao của lớp mới hoặc lớp thay đổi",
        "ja": "追加・変化する計画層の形状(離れ・比高)が間違っていないか",
        "todos": [],
        "memoHint": "Cọc · lớp · khoảng cách ngang, chênh cao (m)"
       },
       {
        "key": "3",
-       "vi": "Không thừa, không thiếu lớp thiết kế",
+       "vi": "Rà soát lớp thiết kế thừa hoặc thiếu trên từng mặt cắt tiêu chuẩn",
        "ja": "作成した計画層に過不足がないか",
        "todos": [],
        "memoHint": "Mặt cắt · lớp theo thiết kế / lớp đã lập"
       },
       {
        "key": "4",
-       "vi": "Cao độ hình dạng khớp với cao độ ghi trên trắc ngang",
+       "vi": "So cao độ đã dựng với cao độ ghi trên trắc ngang",
        "ja": "作成形状が横断図の旗揚げ高さと一致しているか",
        "todos": [],
        "memoHint": "Cọc · lớp · cao độ đã lập / ghi trên trắc ngang (m)"
       },
       {
        "key": "5",
-       "vi": "Cao độ hình dạng khớp với cao độ ghi trên khai triển, trắc dọc đáy cống",
+       "vi": "So cao độ đã dựng với số ghi trên bản vẽ khai triển và trắc dọc đáy cống",
        "ja": "作成形状が展開図・管底縦断図の旗揚げ高さと一致しているか",
        "todos": [],
        "memoHint": "Cọc · hạng mục · cao độ đã lập / ghi trên bản vẽ (m)"
       },
       {
        "key": "6",
-       "vi": "Mặt thẳng đứng đã cho nghiêng 10 mm ở 「水平長」 (dữ liệu MC/MG)",
+       "vi": "Với MC/MG, đặt 水平長 để cạnh đứng lệch ngang 10 mm",
        "ja": "垂直面は「水平長」に10mmの転びを付けているか",
        "todos": [],
-       "memoHint": "Mặt cắt · lớp có mặt đứng · giá trị 水平長 (mm)"
+       "memoHint": "Mặt cắt · lớp có cạnh đứng · độ lệch ngang tại 水平長 (mm)"
       }
      ],
      "review": {
@@ -626,7 +626,7 @@ const DEFAULT_CONTENT={
      "items": [
       {
        "key": "0",
-       "vi": "Hình dạng tại cọc bổ sung (kích thước, độ dốc) liên tục với các cọc lân cận",
+       "vi": "Kiểm tra tính liên tục của kích thước và độ dốc từ cọc bổ sung đến cọc liền kề",
        "ja": "任意点の各形状(サイズ・勾配)の整合性がとれているか",
        "group": "計画層 · Lớp thiết kế",
        "todos": [],
@@ -634,75 +634,75 @@ const DEFAULT_CONTENT={
       },
       {
        "key": "1",
-       "vi": "Loại mặt cắt (横断種別) đặt đúng",
+       "vi": "Kiểm tra loại mặt cắt (横断種別) đã chọn cho từng bộ phận",
        "ja": "横断種別の設定に誤りが無いか",
        "todos": [],
        "memoHint": "Cọc hoặc đoạn tuyến · 横断種別 đã chọn · căn cứ"
       },
       {
        "key": "2",
-       "vi": "Vị trí từng hình dạng (khoảng cách ngang, chênh cao) đúng",
+       "vi": "Kiểm tra khoảng cách ngang và chênh cao của từng hình đã dựng",
        "ja": "各形状の位置(離れ・比高)が間違っていないか",
        "todos": [],
        "memoHint": "Cọc · điểm chuẩn · khoảng cách ngang, chênh cao (m)"
       },
       {
        "key": "3",
-       "vi": "Điểm cấu thành của các hình dạng đã được nối với nhau (kiểm trong TS出来形設定)",
+       "vi": "Mở TS出来形設定 để kiểm tra kết nối các điểm cấu thành giữa các mặt cắt",
        "ja": "各形状の構成点は接続されているか(TS出来形設定にて確認)",
-       "tip": "Với mặt cắt kép (W), các hình dạng giống nhau phải được nối",
+       "tip": "Với mặt cắt kép (W), phải nối các hình dạng giống nhau.",
        "group": "構成点 · Điểm cấu thành",
        "todos": [],
        "memoHint": "Từ cọc … đến cọc … · các điểm đã nối"
       },
       {
        "key": "4",
-       "vi": "Hình dạng vuông góc với mái taluy và các hình dạng khác",
+       "vi": "Kiểm tra góc vuông với mái taluy và các bộ phận khác",
        "ja": "法面や他形状と直交しているか",
        "todos": [],
        "memoHint": "Cọc · bộ phận đã kiểm · kết quả"
       },
       {
        "key": "5",
-       "vi": "Đã tạo cọc tại các chỗ đổi hình dạng trên bình đồ",
+       "vi": "Tạo cọc tại từng vị trí đổi hình dạng trên bình đồ",
        "ja": "平面図にある形状変化点の測点を作成しているか",
-       "tip": "VD: bề rộng lớp mặt thay đổi tại hố ga thu nước → phải thêm cọc",
+       "tip": "Ví dụ, thêm cọc tại hố ga thu nước nếu bề rộng lớp mặt thay đổi ở đó.",
        "todos": [],
        "memoHint": "Tờ bình đồ · vị trí đổi hình dạng · cọc đã thêm"
       },
       {
        "key": "6",
-       "vi": "Cọc tại chỗ thay đổi khớp với ghi chú trên bình đồ",
+       "vi": "Đối chiếu cọc tại điểm thay đổi với chú dẫn trên bình đồ",
        "ja": "平面図旗揚げと変化測点が一致しているか",
        "todos": [],
        "memoHint": "Vị trí thay đổi · tên cọc trên bình đồ / trong dữ liệu"
       },
       {
        "key": "7",
-       "vi": "Xem 3D: hình dạng không có chỗ bất thường",
+       "vi": "Xem mô hình 3D để tìm chỗ bất thường",
        "ja": "３Dビューで確認して形状がおかしくないか",
-       "tip": "VD: mái taluy bị thụt lùi đột ngột, thực tế không thi công như vậy → chụp ảnh, báo cáo và hỏi khách hàng",
+       "tip": "Nếu mái taluy đột ngột thụt vào, không thể thi công như vậy, hãy chụp màn hình, báo cáo và hỏi khách hàng.",
        "group": "3D・勾配 · Xem 3D, độ dốc",
        "todos": [],
        "memoHint": "Đoạn đã xem · chỗ bất thường: vị trí, ảnh, nội dung đã hỏi (nếu có)"
       },
       {
        "key": "8",
-       "vi": "Độ dốc hình dạng khớp với kết quả tính trắc dọc",
+       "vi": "So độ dốc đã dựng với kết quả tính trắc dọc",
        "ja": "縦断の計算結果と作成形状の勾配が一致しているか",
        "todos": [],
        "memoHint": "Đoạn giữa hai cọc · độ dốc hình dạng / độ dốc tính từ trắc dọc"
       },
       {
        "key": "9",
-       "vi": "Đã tạo cọc tại điểm đổi siêu cao và điểm đổi mở rộng",
+       "vi": "Tạo cọc tại các điểm thay đổi siêu cao và mở rộng",
        "ja": "勾配拡幅変化点の測点を作成したか",
        "todos": [],
        "memoHint": "Siêu cao hay mở rộng · lý trình · cọc đã thêm"
       },
       {
        "key": "10",
-       "vi": "Cọc đổi hình dạng khớp với bản vẽ khai triển",
+       "vi": "Đối chiếu cọc tại điểm đổi hình dạng với bản vẽ khai triển",
        "ja": "形状が変化する測点が展開図と一致しているか",
        "group": "展開図 · Khai triển",
        "todos": [],
@@ -710,49 +710,49 @@ const DEFAULT_CONTENT={
       },
       {
        "key": "11",
-       "vi": "Cao độ hình dạng khớp với cao độ ghi trên khai triển",
+       "vi": "So cao độ đã dựng với cao độ ghi trên bản vẽ khai triển",
        "ja": "「作成形状高さ」と「展開図旗揚げ高さ」が一致しているか",
-       "tip": "Dù không có cao độ ghi vẫn phải kiểm tại điểm thay đổi",
+       "tip": "Vẫn phải kiểm tra tại điểm thay đổi dù bản vẽ không ghi cao độ.",
        "todos": [],
        "memoHint": "Cọc đổi hình dạng · cao độ đã lập / ghi trên khai triển (m)"
       },
       {
        "key": "12",
-       "vi": "Đã kiểm cao độ của hình dạng trong đoạn đường cong đứng",
+       "vi": "Kiểm tra cao độ đã dựng trong đoạn đường cong đứng",
        "ja": "バーチカル区間の形状で高さを確認しているか",
-       "tip": "Công trình trên cùng tuyến có thể bị kéo theo đường cong đứng → thêm cọc, sửa cao độ móng…",
+       "tip": "Nếu cao độ kết cấu trên cùng tuyến bị kéo theo đường cong đứng, hãy kiểm tra việc bổ sung cọc hoặc chỉnh cao độ móng.",
        "group": "バーチカル・折れ点 · Đường cong đứng, điểm gãy",
        "todos": [],
        "memoHint": "Phạm vi đường cong đứng · cọc, cao độ đã kiểm · chỗ đã chỉnh (nếu có)"
       },
       {
        "key": "13",
-       "vi": "Đã tạo cọc ngay trước và ngay sau điểm gãy",
+       "vi": "Tạo cọc ngay trước và ngay sau điểm gãy",
        "ja": "折れ点の前後に測点を作成したか",
        "todos": [],
        "memoHint": "Lý trình điểm gãy · tên cọc trước / sau"
       },
       {
        "key": "14",
-       "vi": "Hình dạng tại điểm gãy không bị xoắn",
+       "vi": "Kiểm tra hiện tượng xoắn mặt tại điểm gãy",
        "ja": "折れ点部の形状がねじれていないか",
        "todos": [],
        "memoHint": "Điểm gãy · lớp đã xem · kết quả"
       },
       {
        "key": "15",
-       "vi": "Tạo hai cọc cách nhau 10 mm, KHÔNG dùng mặt cắt kép (W)",
+       "vi": "Với MC/MG, thay mặt cắt kép (W) bằng hai cọc cách nhau 10 mm dọc tuyến",
        "ja": "W断面ではなく10mm離れで測点を作成しているか",
        "group": "MC/MG · Dữ liệu máy thi công",
        "todos": [],
-       "memoHint": "Cặp cọc thay cho mặt cắt W · khoảng cách thực tế (mm)"
+       "memoHint": "Cặp cọc thay cho mặt cắt W · khoảng cách dọc tuyến (mm)"
       },
       {
        "key": "16",
-       "vi": "Mặt thẳng đứng đã cho nghiêng 10 mm ở 「水平長」",
+       "vi": "Với MC/MG, đặt 水平長 để cạnh đứng lệch ngang 10 mm",
        "ja": "垂直面は「水平長」に10mmの転びを付けているか",
        "todos": [],
-       "memoHint": "Cọc · lớp có mặt đứng · giá trị 水平長 (mm)"
+       "memoHint": "Cọc · lớp có cạnh đứng · độ lệch ngang tại 水平長 (mm)"
       }
      ],
      "review": {
