@@ -10,7 +10,7 @@
  *
  * Quy ước câu chữ tiếng Việt
  *   - Mục kiểm tra: "<đối tượng> khớp với <tài liệu> (sai số ≤ ±n mm)". Việc cần làm bắt đầu bằng động từ.
- *   - Thuật ngữ: bình đồ · trắc dọc · trắc ngang · bản vẽ khai triển · bản vẽ kết cấu · cọc · cọc bổ sung ·
+ *   - Thuật ngữ: bình đồ · trắc dọc · trắc ngang · bản vẽ chi tiết cấu kiện · bản vẽ kết cấu · cọc · cọc bổ sung ·
  *     điểm chủ yếu · điểm đổi dốc · đường cong đứng · siêu cao · mở rộng · đứt lý trình (Break) · điểm gãy ·
  *     lớp thiết kế · cao độ thiết kế · cao độ hoàn thiện (FH) · cao độ ghi trên bản vẽ (旗揚げ).
  *   - Nhóm (group): "日本語 · Tiếng Việt". Gợi ý ghi chú: "A · B · giá trị ghi / đo (đơn vị)".
@@ -247,12 +247,12 @@ const DEFAULT_CONTENT={
      "id": "0-4",
      "builtin": true,
      "who": "me",
-     "vi": "Bản vẽ khai triển (nếu có)",
+     "vi": "Bản vẽ chi tiết cấu kiện (nếu có)",
      "ja": "【展開図】",
      "items": [
       {
        "key": "has",
-       "vi": "Có bản vẽ khai triển không?",
+       "vi": "Có bản vẽ chi tiết cấu kiện không?",
        "ja": "展開図の有無",
        "choices": [
         "あり",
@@ -293,11 +293,11 @@ const DEFAULT_CONTENT={
       },
       {
        "key": "1",
-       "vi": "Cao độ ghi và chiều cao đứng trên khai triển khớp với trắc ngang",
+       "vi": "Cao độ ghi và chiều cao đứng trên bản vẽ chi tiết cấu kiện khớp với trắc ngang",
        "ja": "展開図の旗揚げ高さ・垂直高と横断図の数値が一致しているか",
        "tip": "Áp dụng cho tường chắn, tường xếp khối…",
        "todos": [],
-       "memoHint": "Hạng mục · cọc · giá trị trên khai triển / trắc ngang (m)"
+       "memoHint": "Hạng mục · cọc · giá trị trên bản vẽ chi tiết cấu kiện / trắc ngang (m)"
       }
      ]
     }
@@ -525,7 +525,7 @@ const DEFAULT_CONTENT={
       },
       {
        "key": "5",
-       "vi": "So cao độ đã dựng với số ghi trên bản vẽ khai triển và trắc dọc đáy cống",
+       "vi": "So cao độ đã dựng với số ghi trên bản vẽ chi tiết cấu kiện và trắc dọc đáy cống",
        "ja": "作成形状が展開図・管底縦断図の旗揚げ高さと一致しているか",
        "todos": [],
        "memoHint": "Cọc mẫu · tờ bản vẽ · cao độ đã lập / ghi trên bản vẽ (m)"
@@ -594,7 +594,7 @@ const DEFAULT_CONTENT={
       },
       {
        "key": "5",
-       "vi": "So cao độ đã dựng với số ghi trên bản vẽ khai triển và trắc dọc đáy cống",
+       "vi": "So cao độ đã dựng với số ghi trên bản vẽ chi tiết cấu kiện và trắc dọc đáy cống",
        "ja": "作成形状が展開図・管底縦断図の旗揚げ高さと一致しているか",
        "todos": [],
        "memoHint": "Cọc · hạng mục · cao độ đã lập / ghi trên bản vẽ (m)"
@@ -702,19 +702,19 @@ const DEFAULT_CONTENT={
       },
       {
        "key": "10",
-       "vi": "Đối chiếu cọc tại điểm đổi hình dạng với bản vẽ khai triển",
+       "vi": "Đối chiếu cọc tại điểm đổi hình dạng với bản vẽ chi tiết cấu kiện",
        "ja": "形状が変化する測点が展開図と一致しているか",
-       "group": "展開図 · Khai triển",
+       "group": "展開図 · Chi tiết cấu kiện",
        "todos": [],
-       "memoHint": "Hạng mục · cọc đổi hình dạng trên khai triển / trong dữ liệu"
+       "memoHint": "Hạng mục · cọc đổi hình dạng trên bản vẽ chi tiết cấu kiện / trong dữ liệu"
       },
       {
        "key": "11",
-       "vi": "So cao độ đã dựng với cao độ ghi trên bản vẽ khai triển",
+       "vi": "So cao độ đã dựng với cao độ ghi trên bản vẽ chi tiết cấu kiện",
        "ja": "「作成形状高さ」と「展開図旗揚げ高さ」が一致しているか",
        "tip": "Vẫn phải kiểm tra tại điểm thay đổi dù bản vẽ không ghi cao độ.",
        "todos": [],
-       "memoHint": "Cọc đổi hình dạng · cao độ đã lập / ghi trên khai triển (m)"
+       "memoHint": "Cọc đổi hình dạng · cao độ đã lập / ghi trên bản vẽ chi tiết cấu kiện (m)"
       },
       {
        "key": "12",

@@ -30,6 +30,7 @@
   --body:"Be Vietnam Pro","Segoe UI","Yu Gothic UI","Meiryo",sans-serif;
   --ja:"Be Vietnam Pro","Segoe UI","Yu Gothic UI","Yu Gothic","Meiryo","Hiragino Sans",sans-serif;
   --r:6px;
+  --stripe:#EFECF7;
   /* laminate patterns */
   --squiggle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 10 q5 -8 10 0 t10 0 t10 0 t10 0' fill='none' stroke='%2316141B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
   --dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='5' cy='6' r='2.2' fill='%2316141B'/%3E%3Ccircle cx='17' cy='17' r='2.2' fill='%2316141B'/%3E%3Cpath d='M15 4 l4 3' stroke='%2316141B' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M3 18 l4 -2' stroke='%2316141B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -131,7 +132,7 @@ h1 em{font-style:normal;background:var(--yellow);padding:0 6px;border:2px solid 
 .chev{flex:none;width:18px;height:18px;transition:transform .2s}
 .step[open] .chev{transform:rotate(180deg)}
 
-.body{padding:6px 16px 14px}
+.body{--bx:16px;padding:6px var(--bx) 14px}
 .flow{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:500;background:var(--yellow-soft);border:2px solid var(--line);border-radius:4px;padding:9px 12px;margin:8px 0 6px}
 .flow svg{flex:none;width:18px;height:18px;margin-top:1px}
 .grp{display:flex;align-items:center;gap:8px;font:700 11.5px/1.3 var(--display);letter-spacing:.02em;margin:18px 0 2px}
@@ -183,6 +184,9 @@ h1 em{font-style:normal;background:var(--yellow);padding:0 6px;border:2px solid 
 .item.na .it>:is(.vi,.ja,.tip){opacity:.45}
 .item.na .vi{text-decoration:line-through}
 .item.na .cb{opacity:.4;pointer-events:none}
+/* sọc xen kẽ: nền trải hết bề ngang thẻ */
+.item{margin:0 calc(-1*var(--bx,0px));padding-left:var(--bx,0px);padding-right:var(--bx,0px)}
+.item.alt{background:var(--stripe)}
 .item.need-reason .memo textarea{border:2px solid var(--red);background:var(--red-soft)}
 
 .side{flex:none;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
@@ -214,7 +218,7 @@ h1 em{font-style:normal;background:var(--yellow);padding:0 6px;border:2px solid 
   .item{flex-wrap:wrap}
   .side{width:100%;flex-direction:row;justify-content:flex-start;padding-left:34px}
   .step>summary{gap:10px;padding:12px}
-  .body{padding:4px 12px 12px}
+  .body{--bx:12px;padding:4px var(--bx) 12px}
   .cnt{display:none}
 }
 [hidden]{display:none!important}
@@ -438,8 +442,8 @@ body:has(#tab1[aria-selected=true]){
 .tpl-date small{font-weight:400;color:var(--muted)}
 .phase .ibtn.help{margin-left:auto}
 .phase .ibtn.help svg{width:20px;height:20px}
-dialog#help{width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:2px solid var(--line);border-radius:12px;box-shadow:5px 6px var(--line);background:var(--card);color:var(--ink)}
-dialog#help::backdrop{background:rgba(22,20,27,.35)}
+dialog.help{width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:2px solid var(--line);border-radius:12px;box-shadow:5px 6px var(--line);background:var(--card);color:var(--ink)}
+dialog.help::backdrop{background:rgba(22,20,27,.35)}
 .help-body{padding:18px;display:grid;gap:10px;font-size:14px}
 .help-body h3{font:700 14px/1.4 var(--display);margin:8px 0 0}
 .help-body p,.help-body ul{margin:0}
@@ -545,7 +549,7 @@ dialog#help::backdrop{background:rgba(22,20,27,.35)}
     <p class="ed-note">Dữ liệu lưu trong trình duyệt của máy này. Nên tải bản sao lưu (.json) định kỳ và khi đổi máy.</p>
   </div>
 </dialog>
-<dialog id="help" aria-labelledby="helpTitle">
+<dialog id="help0" class="help" aria-labelledby="helpTitle">
   <div class="help-body">
     <div class="pj-head"><h2 id="helpTitle"><span lang="ja">図面照査注意点</span> · Lưu ý kiểm tra bản vẽ</h2>
       <button class="ibtn sm" type="button" data-close data-icon="x" title="Đóng" aria-label="Đóng"></button></div>
@@ -553,10 +557,10 @@ dialog#help::backdrop{background:rgba(22,20,27,.35)}
     <p>Trong các trường hợp sau sẽ bị ghi chữ đỏ.<span class="ja" lang="ja">以下の場合は朱書きされてしまう。</span></p>
     <ul>
       <li>Số dạng full-width (※ kể cả khi đúng, xem hình)<span class="ja" lang="ja">全角の数字（※正しくても）</span></li>
-      <li>Chữ nằm trên đường kích thước (※ đặc biệt là bản vẽ khai triển, xem hình)<span class="ja" lang="ja">寸法線にある文字（※特に展開図）</span></li>
+      <li>Chữ nằm trên đường kích thước (※ đặc biệt là bản vẽ chi tiết cấu kiện, xem hình)<span class="ja" lang="ja">寸法線にある文字（※特に展開図）</span></li>
     </ul>
     <figure><img src="assets/help/fullwidth-digits.png" width="402" height="187" alt="Số full-width ３７７０ bị gạch đỏ và ghi lại 3770 bằng chữ đỏ"><figcaption>Số full-width · 全角の数字</figcaption></figure>
-    <figure><img src="assets/help/dimension-text.png" width="478" height="133" alt="Chữ trên đường kích thước của bản vẽ khai triển bị ghi giá trị đỏ đè lên"><figcaption>Chữ trên đường kích thước · 寸法線にある文字</figcaption></figure>
+    <figure><img src="assets/help/dimension-text.png" width="478" height="133" alt="Chữ trên đường kích thước của bản vẽ chi tiết cấu kiện bị ghi giá trị đỏ đè lên"><figcaption>Chữ trên đường kích thước · 寸法線にある文字</figcaption></figure>
     <p>Vì không phải là sai, nên xin đừng để ghi chữ đỏ. Có thể xử lý theo 2 cách sau.<span class="ja" lang="ja">間違っているわけではないため、朱書きはしないでほしいです。対応としては以下の2パターンで対応できます。</span></p>
     <h3>① Bỏ chọn “Ghi giá trị đúng bằng chữ đỏ”<span class="ja" lang="ja">照査時に「正しい値を朱書きする」のチェックを外す</span></h3>
     <figure><img src="assets/help/red-text-option.png" width="246" height="209" alt="Hộp thoại 寸法照査 với ô chọn 正しい値を朱書きする được khoanh đỏ"></figure>
@@ -564,6 +568,26 @@ dialog#help::backdrop{background:rgba(22,20,27,.35)}
     <h3>② Như trước đây, chọn “Ghi giá trị đúng bằng chữ đỏ” rồi tiến hành<span class="ja" lang="ja">今まで通り、「正しい値を朱書きする」をチェックして進める</span></h3>
     <p>Hãy xóa các chữ đỏ không cần thiết bằng chức năng chỉnh sửa bản vẽ.<span class="ja" lang="ja">図面編集で不要な朱書きを消してください。</span></p>
     <p class="ed-note">Nếu không hiểu, hãy trao đổi! · <span lang="ja">わからないときは相談してください！</span></p>
+  </div>
+</dialog>
+<dialog id="help1" class="help" aria-labelledby="help1Title">
+  <div class="help-body">
+    <div class="pj-head"><h2 id="help1Title"><span lang="ja">参考</span> · Tham khảo lập dữ liệu</h2>
+      <button class="ibtn sm" type="button" data-close data-icon="x" title="Đóng" aria-label="Đóng"></button></div>
+    <h3>Thuật ngữ · <span lang="ja">用語</span></h3>
+    <ul>
+      <li><b>Lớp thiết kế bổ sung</b>: lớp thiết kế được thêm vào sau khi tạo 1 cọc.<span class="ja" lang="ja">追加計画層：1測点の作成後に追加した計画層</span></li>
+      <li><b>Lớp thiết kế thay đổi</b>: lớp có hình dạng thay đổi tại mỗi cọc (ví dụ: lớp mặt có mở rộng / dốc ngang thay đổi, tường chắn, rãnh dốc tự do...).<span class="ja" lang="ja">変化する計画層：各測点で形状が変化する計画層（例：拡幅勾配が変わる表層、擁壁、自由勾配側溝など）</span></li>
+    </ul>
+    <h3>Đã tạo cọc tại các điểm thay đổi hình dạng có trên bình đồ chưa?<span class="ja" lang="ja">平面図にある形状変化点の測点を作成しているか</span></h3>
+    <p>Ví dụ: Bề rộng lớp mặt thay đổi tại hố thu nước, nên cần tạo cọc bổ sung (điểm thay đổi hình dạng).<span class="ja" lang="ja">例：集水桝を境に表層の広さが変わるため、任意点（形状変化点）を作成する必要がある。</span></p>
+    <figure><img src="assets/help/shape-change-station.png" width="615" height="391" loading="lazy" alt="Mũi tên chỉ vị trí hố thu nước, nơi bề rộng lớp mặt thay đổi trên bình đồ"></figure>
+    <h3>Kiểm tra trên chế độ xem 3D, hình dạng có bất thường không?<span class="ja" lang="ja">３Dビューで確認して形状がおかしくないか</span></h3>
+    <p>Ví dụ: Trong vòng tròn, mái taluy bị dịch lùi về phía sau, nhưng trong thi công thực tế được cho là không có thay đổi hình dạng đột ngột như vậy. Vì vậy, hãy chia sẻ tình trạng và xác nhận với khách hàng.<span class="ja" lang="ja">例：円内は法面が後ろにスライドしているが、実際の施工ではこのような急激な形状変化はしないと考えられる。そのため、状況を共有してお客様に確認をする。</span></p>
+    <figure><img src="assets/help/3d-slope-slide.png" width="422" height="323" loading="lazy" alt="Hình 3D: vòng tròn xanh khoanh chỗ mái taluy bị dịch lùi đột ngột giữa hai cọc"></figure>
+    <h3>Đã kiểm tra cao độ theo hình dạng trong đoạn đường cong đứng chưa?<span class="ja" lang="ja">バーチカル区間の形状で高さを確認しているか</span></h3>
+    <p>Ví dụ: Nếu có công trình trên cùng tuyến, cao độ có thể bị kéo theo đường cong đứng và thay đổi. Vì vậy, cần tạo cọc bổ sung và chỉnh sửa cao độ của móng v.v.<span class="ja" lang="ja">例：同じ線形に構造物などがあるとバーチカルに引っ張られて高さが変わってしまう場合がある。そのため、任意測点を作成して基礎などの高さの修正が必要になる。</span></p>
+    <figure><img src="assets/help/vertical-curve-height.png" width="770" height="438" loading="lazy" alt="Hình 3D: móng công trình bị kéo theo đường cong đứng nên cao độ thay đổi theo từng đoạn"></figure>
   </div>
 </dialog>
 <div class="notices">
@@ -611,9 +635,10 @@ const ICONS={
 const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 const iconBtn=(icon,label,attrs='',cls='')=>`<button type="button" class="ibtn ${cls}" title="${esc(label)}" aria-label="${esc(label)}" ${attrs}>${svg(icon)}</button>`;
 document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML=svg(b.dataset.icon));
-const helpDialog=document.getElementById('help');
-helpDialog.querySelector('[data-close]').onclick=()=>helpDialog.close();
-helpDialog.addEventListener('click',e=>{if(e.target===helpDialog)helpDialog.close()});
+document.querySelectorAll('dialog.help').forEach(d=>{
+  d.querySelector('[data-close]').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+});
 
 const IC={
   tip:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="7" r="4.5" fill="#FFD23F" stroke="#16141B" stroke-width="1.6"/><path d="M6 13.5h4M6.5 11.5h3" stroke="#16141B" stroke-width="1.6" stroke-linecap="round"/></svg>',
@@ -885,7 +910,7 @@ function build(){
   let html='';
   Store.content.tabs.forEach((tab,pi)=>{
     html+=`<div role="tabpanel" id="panel${pi}" aria-labelledby="tab${pi}" ${pi===active?'':'hidden'}>${pi?legend:''}`;
-    html+=`<div class="phase">${IC['p'+pi]}<h2>${esc(tab.heading)}<span class="ja">${esc(tab.ja)}</span></h2>${pi?'':iconBtn('help','Lưu ý kiểm tra bản vẽ · 図面照査注意点','data-help aria-haspopup="dialog"','help')}</div><p class="phase-sub">${esc(tab.sub)}</p>`;
+    html+=`<div class="phase">${IC['p'+pi]}<h2>${esc(tab.heading)}<span class="ja">${esc(tab.ja)}</span></h2>${iconBtn('help',pi?'Tham khảo lập dữ liệu · 参考':'Lưu ý kiểm tra bản vẽ · 図面照査注意点',`data-help="${pi}" aria-haspopup="dialog"`,'help')}</div><p class="phase-sub">${esc(tab.sub)}</p>`;
     html+=`<div class="ed-only ed-banner"><span class="ed-msg">Đang chỉnh sửa nội dung tab này. Dữ liệu lưu trên máy này.</span>${iconBtn('restore','Khôi phục nội dung gốc của tab','data-act="restore"','danger')}<span class="tsep" aria-hidden="true"></span>${iconBtn('check','Xong chỉnh sửa','data-act="done-edit"','go')}</div>`;
     html+=pi?bookFields():dateField();
     Store.steps(pi).forEach((step,idx)=>{stepMap.set(step.id,step);html+=exhibitHtml(pi,step,idx)});
@@ -938,6 +963,14 @@ function render(){
       const ta=el.querySelector('textarea[data-memo]');if(ta)ta.placeholder=memoPlaceholder(step,it);
       if(!na){t++;if(ok)d++}
       else if(needReason)t++;   // "không áp dụng" chỉ xong khi đã ghi lý do
+    });
+    // sọc xen kẽ theo dòng đang hiện; mỗi nhóm bắt đầu lại từ dòng trắng
+    let row=0;
+    const filtered=pendingOnly();
+    ex.querySelectorAll('.body > .grp, .body > .item').forEach(el=>{
+      if(el.classList.contains('grp')){row=0;return}
+      const shown=!el.hidden&&!(filtered&&!el.classList.contains('pending'));
+      el.classList.toggle('alt',shown&&row++%2===1);
     });
     const any=ex.querySelectorAll('.item').length;
     ex.querySelector('.cnt').textContent=t?`${d}/${t}`:any?'対象外':'—';
@@ -1210,7 +1243,8 @@ app.addEventListener('click',e=>{
     if(S[id]==='na'&&!(S[id+':memo']||'').trim())memo?.querySelector('textarea').focus();
     return;
   }
-  if(e.target.closest('[data-help]'))helpDialog.showModal();
+  const helpBtn=e.target.closest('[data-help]');
+  if(helpBtn)document.getElementById('help'+helpBtn.dataset.help).showModal();
 });
 
 /* ---------- chế độ chỉnh sửa ---------- */

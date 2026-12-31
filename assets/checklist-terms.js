@@ -120,9 +120,9 @@ const CHECKLIST_TERMS={
       note:'Hai đầu một cấu kiện có thể có cao độ khác nhau.'
     },
     development:{
-      ja:'展開図・管底縦断図',vi:'Bản vẽ khai triển và trắc dọc đáy cống',
+      ja:'展開図・管底縦断図',vi:'Bản vẽ chi tiết cấu kiện và trắc dọc đáy cống',
       description:'展開図 trải hạng mục theo chiều dài để thể hiện các đoạn và chỗ đổi hình dạng. 管底縦断図 thể hiện cao độ đáy trong của ống hoặc cống dọc tuyến.',
-      example:'Tìm vị trí tường đổi chiều cao trên khai triển rồi kiểm tra cọc tương ứng. Với cống, đối chiếu cao độ đáy tại cùng lý trình trên trắc dọc đáy cống.',
+      example:'Tìm vị trí tường đổi chiều cao trên bản vẽ chi tiết cấu kiện rồi kiểm tra cọc tương ứng. Với cống, đối chiếu cao độ đáy tại cùng lý trình trên trắc dọc đáy cống.',
       note:'Phân biệt đáy trong của cống với đáy móng.'
     },
     tilt:{
