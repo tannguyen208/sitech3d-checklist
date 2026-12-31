@@ -188,7 +188,14 @@ function createChecklistFile(tab,state,language='vn-ja'){
     files[path]=strToU8(new XMLSerializer().serializeToString(doc));
   }
   if(tab===0){
-    editSheet(1,put=>{
+    editSheet(1,(put,byRow,doc)=>{
+      // テンプレ更新日 (M1): Excel date serial, keeps the template's yyyy/m/d style.
+      const date=/^(\d{4})-(\d{2})-(\d{2})$/.exec(state['0-book:date']||'');
+      if(date){
+        const cell=byRow.get(1).querySelector('c[r="M1"]'),v=doc.createElementNS(cell.namespaceURI,'v');
+        v.textContent=(Date.UTC(date[1],date[2]-1,date[3])-Date.UTC(1899,11,30))/864e5;
+        cell.replaceChildren(v);cell.removeAttribute('t');
+      }
       if(state['0-1-0:source'])put(20,'F',Store.excelValue('0-1-0',state['0-1-0:source'],jaOnly));
       put(13,'D',Store.excelValue('0-0-6',state['0-0-6:scaleMethod'],jaOnly));
       put(42,'D',state['0-4-has']);
@@ -367,6 +374,8 @@ async function readChecklistFile(file){
         const extra=get('B20').slice(ref.get('B20').length).trim().replace(/[）)]$/,'');
         if(extra)state['0-1-0:source']=extra;
       }
+      const serial=Number(get('M1'));
+      if(serial>0)state['0-book:date']=new Date(Date.UTC(1899,11,30)+Math.round(serial)*864e5).toISOString().slice(0,10);
       if(get('D13'))state['0-0-6:scaleMethod']=Store.excelValue('0-0-6',get('D13'),false);
       result('D42','0-4-has',['あり','なし']);
       for(const [id,row] of drawingCells()){

@@ -18,6 +18,10 @@ const Store=(()=>{
   const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const text=(v,max=400)=>String(v??'').trim().slice(0,max);
   const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+  /* Ngày cập nhật mẫu (テンプレ更新日, ô M1 của mẫu "Kiểm tra bản vẽ"): mặc định hôm nay,
+   * tự đổi sang hôm nay mỗi khi tab Kiểm tra bản vẽ có thay đổi; ngày đã lưu được giữ đến lần đổi sau. */
+  const DATE_KEY='0-book:date';
+  const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
   const emit=(name,detail)=>{if(typeof dispatchEvent==='function')dispatchEvent(new CustomEvent(name,{detail}))};
 
   /* ---------- IndexedDB ---------- */
@@ -176,6 +180,7 @@ const Store=(()=>{
       }
       st.version=3;
     }
+    if(!st[DATE_KEY])st[DATE_KEY]=today();
     p.content=c;p.state=st;
     p.name=text(p.name,120)||'Công trình';
     p.created=Number(p.created)||Date.now();p.updated=Number(p.updated)||p.created;
@@ -244,6 +249,7 @@ const Store=(()=>{
   }
   function setValue(key,value){
     if(value===undefined||value==='')delete state[key];else state[key]=value;
+    if(key.startsWith('0-')&&key!==DATE_KEY)state[DATE_KEY]=today();
     saveState();
   }
   function clearItemState(id){
@@ -399,6 +405,7 @@ const Store=(()=>{
       if(k.startsWith(tabIndex+'-')||(tabIndex===0&&k==='oldMode'))delete state[k];
     }
     for(const t of content.tabs[tabIndex].topics)for(const it of t.items)for(const td of it.todos||[])td.done=false;
+    if(tabIndex===0)state[DATE_KEY]=today();
     saveState();saveContent();
   }
   function restoreDefaults(tabIndex){

@@ -180,9 +180,10 @@ h1 em{font-style:normal;background:var(--yellow);padding:0 6px;border:2px solid 
 .tip{display:flex;gap:6px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:5px}
 .tip svg{flex:none;width:15px;height:15px;margin-top:2px}
 .item.done .vi{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--mint);color:var(--muted)}
-.item.na .it{opacity:.45}
+.item.na .it>:is(.vi,.ja,.tip){opacity:.45}
 .item.na .vi{text-decoration:line-through}
 .item.na .cb{opacity:.4;pointer-events:none}
+.item.need-reason .memo textarea{border:2px solid var(--red);background:var(--red-soft)}
 
 .side{flex:none;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
 .seg{display:flex;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:var(--card)}
@@ -193,7 +194,7 @@ h1 em{font-style:normal;background:var(--yellow);padding:0 6px;border:2px solid 
 .seg button.on[data-v="〇"]{background:var(--mint)}
 .seg button.on[data-v="差異有"]{background:var(--red);color:#fff}
 .seg button.on[data-v="要相談"]{background:var(--yellow)}
-.seg button.on[data-v="-"]{background:var(--lilac)}
+.seg button.on[data-v="-"],.seg button.on[data-v="na"]{background:var(--lilac)}
 .na-btn{font:600 11.5px/1 var(--ja);color:var(--muted);background:none;border:1.5px dashed var(--muted);border-radius:99px;padding:5px 9px;cursor:pointer}
 .na-btn:hover{color:var(--ink);border-color:var(--ink);background:var(--lilac-soft)}
 .item.na .na-btn{border-style:solid;color:var(--ink);background:var(--lilac)}
@@ -430,6 +431,24 @@ body:has(#tab1[aria-selected=true]){
 .all-clear[hidden]{display:none}
 #exportChoices{position:fixed;inset:auto;margin:0;padding:4px;border:2px solid var(--line);border-radius:13px;background:var(--card);box-shadow:3px 3px var(--line)}
 #exportChoices button{display:block;width:100%;border:0;border-radius:8px;text-align:left;background:transparent;padding:8px 16px;color:var(--ink);font:700 14px var(--body);cursor:pointer}
+.book{margin:16px 0 0;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.book-title{margin:0;font:700 12.5px/1.4 var(--body);color:var(--ink)}
+.tpl-date{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-weight:600;color:var(--ink)}
+.tpl-date input{font:500 14px var(--body);color:var(--ink);border:1px solid var(--muted);border-radius:6px;padding:6px 8px;background:#fff}
+.tpl-date small{font-weight:400;color:var(--muted)}
+.phase .ibtn.help{margin-left:auto}
+.phase .ibtn.help svg{width:20px;height:20px}
+dialog#help{width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:2px solid var(--line);border-radius:12px;box-shadow:5px 6px var(--line);background:var(--card);color:var(--ink)}
+dialog#help::backdrop{background:rgba(22,20,27,.35)}
+.help-body{padding:18px;display:grid;gap:10px;font-size:14px}
+.help-body h3{font:700 14px/1.4 var(--display);margin:8px 0 0}
+.help-body p,.help-body ul{margin:0}
+.help-body ul{padding-left:20px;display:grid;gap:4px}
+.help-body .ja{display:block;font-size:12.5px;color:var(--muted)}
+.help-body figure{margin:4px 0;display:grid;gap:4px;justify-items:start}
+.help-body img{max-width:100%;height:auto;border:2px solid var(--line);border-radius:6px;background:#000}
+.help-body figcaption{font-size:12px;color:var(--muted)}
+.help-body .ed-note{font-weight:600}
 #exportChoices button:hover,#exportChoices button:focus-visible{background:var(--yellow)}
 </style>
 </head>
@@ -526,6 +545,27 @@ body:has(#tab1[aria-selected=true]){
     <p class="ed-note">Dữ liệu lưu trong trình duyệt của máy này. Nên tải bản sao lưu (.json) định kỳ và khi đổi máy.</p>
   </div>
 </dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="help-body">
+    <div class="pj-head"><h2 id="helpTitle"><span lang="ja">図面照査注意点</span> · Lưu ý kiểm tra bản vẽ</h2>
+      <button class="ibtn sm" type="button" data-close data-icon="x" title="Đóng" aria-label="Đóng"></button></div>
+    <h3><span lang="ja">照査記号の注意点</span> · Lưu ý về ký hiệu kiểm tra</h3>
+    <p>Trong các trường hợp sau sẽ bị ghi chữ đỏ.<span class="ja" lang="ja">以下の場合は朱書きされてしまう。</span></p>
+    <ul>
+      <li>Số dạng full-width (※ kể cả khi đúng, xem hình)<span class="ja" lang="ja">全角の数字（※正しくても）</span></li>
+      <li>Chữ nằm trên đường kích thước (※ đặc biệt là bản vẽ khai triển, xem hình)<span class="ja" lang="ja">寸法線にある文字（※特に展開図）</span></li>
+    </ul>
+    <figure><img src="assets/help/fullwidth-digits.png" width="402" height="187" alt="Số full-width ３７７０ bị gạch đỏ và ghi lại 3770 bằng chữ đỏ"><figcaption>Số full-width · 全角の数字</figcaption></figure>
+    <figure><img src="assets/help/dimension-text.png" width="478" height="133" alt="Chữ trên đường kích thước của bản vẽ khai triển bị ghi giá trị đỏ đè lên"><figcaption>Chữ trên đường kích thước · 寸法線にある文字</figcaption></figure>
+    <p>Vì không phải là sai, nên xin đừng để ghi chữ đỏ. Có thể xử lý theo 2 cách sau.<span class="ja" lang="ja">間違っているわけではないため、朱書きはしないでほしいです。対応としては以下の2パターンで対応できます。</span></p>
+    <h3>① Bỏ chọn “Ghi giá trị đúng bằng chữ đỏ”<span class="ja" lang="ja">照査時に「正しい値を朱書きする」のチェックを外す</span></h3>
+    <figure><img src="assets/help/red-text-option.png" width="246" height="209" alt="Hộp thoại 寸法照査 với ô chọn 正しい値を朱書きする được khoanh đỏ"></figure>
+    <p>Kích thước không đúng sẽ không được đánh dấu, nên mỗi người tự đo và đánh dấu. ※ Hãy đặt dấu kiểm sao cho không đè lên chữ.<span class="ja" lang="ja">正しくない寸法はチェックがつかないので、各自計測してチェックを付ける。※文字にかぶらないようにチェックマークを配置してください</span></p>
+    <h3>② Như trước đây, chọn “Ghi giá trị đúng bằng chữ đỏ” rồi tiến hành<span class="ja" lang="ja">今まで通り、「正しい値を朱書きする」をチェックして進める</span></h3>
+    <p>Hãy xóa các chữ đỏ không cần thiết bằng chức năng chỉnh sửa bản vẽ.<span class="ja" lang="ja">図面編集で不要な朱書きを消してください。</span></p>
+    <p class="ed-note">Nếu không hiểu, hãy trao đổi! · <span lang="ja">わからないときは相談してください！</span></p>
+  </div>
+</dialog>
 <div class="notices">
   <div id="alerts"></div>
   <div id="toast" class="notice" role="status" aria-live="polite" hidden><span class="msg"></span>
@@ -565,11 +605,15 @@ const ICONS={
   copy:'M9 9h11v11H9zM5 15H4V4h11v1',
   filter:'M4 5h16l-6 7.5V18l-4 2v-7.5z',
   undo:'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
-  enter:'M5 12h14M13 6l6 6-6 6'
+  enter:'M5 12h14M13 6l6 6-6 6',
+  help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.3-2.5 3.8M12 17.2v.1'
 };
 const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 const iconBtn=(icon,label,attrs='',cls='')=>`<button type="button" class="ibtn ${cls}" title="${esc(label)}" aria-label="${esc(label)}" ${attrs}>${svg(icon)}</button>`;
 document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML=svg(b.dataset.icon));
+const helpDialog=document.getElementById('help');
+helpDialog.querySelector('[data-close]').onclick=()=>helpDialog.close();
+helpDialog.addEventListener('click',e=>{if(e.target===helpDialog)helpDialog.close()});
 
 const IC={
   tip:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="7" r="4.5" fill="#FFD23F" stroke="#16141B" stroke-width="1.6"/><path d="M6 13.5h4M6.5 11.5h3" stroke="#16141B" stroke-width="1.6" stroke-linecap="round"/></svg>',
@@ -586,7 +630,7 @@ const tabs=[...document.querySelectorAll('[role="tab"]')];
 let active=0;
 active=Store.pref('tab')===1?1:0;
 const panel=()=>document.getElementById('panel'+active);
-const labels={'道路':'道路 · Đường','河川':'河川 · Sông','あり':'あり · Có','なし':'なし · Không'};
+const labels={'道路':'道路 · Đường','河川':'河川 · Sông','あり':'あり · Có','なし':'なし · Không','na':'-'};
 const statuses=['〇','差異有','要相談','-'];
 const rounds=[1,2,3];
 const results=id=>rounds.map(r=>S[id+':'+r]);
@@ -603,12 +647,18 @@ function excelField(key,label,hint){
 }
 function bookFields(){
   const free=Object.keys(S).filter(k=>/^1-book:free:[A-Z]{1,3}[1-9]\d*$/.test(k)&&k!=='1-book:free:A1');
-  return `<details class="memo" ${S['1-book:route']||S['1-book:free:A1']||free.length?'open':''}>
-    <summary>Tên tuyến và ghi chú chung · 路線・フリー記入</summary>
+  return `<section class="memo book" aria-labelledby="bookTitle">
+    <h3 class="book-title" id="bookTitle">Tên tuyến và ghi chú chung · 路線・フリー記入</h3>
     ${excelField('1-book:route','Tên tuyến · 路線','Mặc định theo mẫu Excel: 本線')}
     ${excelField('1-book:free:A1','Ghi tự do · フリー記入 (A1)','Nội dung chung cho các bước kiểm tra dữ liệu')}
     ${free.map(k=>excelField(k,'フリー記入 · '+k.split(':').pop(),'')).join('')}
-  </details>`;
+  </section>`;
+}
+/* テンプレ更新日: Store tự đặt hôm nay khi tab Kiểm tra bản vẽ có thay đổi; người dùng vẫn sửa tay được. */
+function dateField(){
+  return `<div class="memo book"><label class="tpl-date"><span><span lang="ja">テンプレ更新日</span> · Ngày cập nhật mẫu</span>
+    <input type="date" data-date-field value="${esc(S['0-book:date']||'')}">
+    <small>Tự cập nhật thành hôm nay khi tab này có thay đổi · xuất vào ô M1</small></label></div>`;
 }
 function inputBlock(id){
   const spec=Store.excelInput(id);
@@ -643,7 +693,7 @@ function memoPlaceholder(step,it){
     if(v==='-')return 'Lý do không có / không áp dụng';
     return hint||'Đã đối chiếu với tài liệu nào · giá trị đo được';
   }
-  if(S[own]==='na')return 'Lý do 対象外. VD: công trình không có hạng mục này';
+  if(S[own]==='na')return step.owner?'Bắt buộc: lý do không áp dụng (sẽ ghi vào Excel). VD: công trình không có hạng mục này':'Ghi chú thêm (nếu có)';
   if(step.owner){
     const self=lastOf(results(own)),review=lastOf(results(topic.review.id+'-'+it.key));
     if(review==='修正')return 'Đã sửa gì theo yêu cầu của người KT · ở cọc / lớp nào';
@@ -784,7 +834,8 @@ function itemHtml(pi,step,it){
     side=buttons(id,it.choices||statuses,it.vi);
   }else{
     side=`<div class="rounds">${rounds.map(r=>`<div class="round">Lần ${r}${buttons(id+':'+r,step.role==='me'?['〇','△']:['○','修正'],it.vi+' · Lần '+r)}</div>`).join('')}</div>`;
-    if(step.role==='me')side+=`<button type="button" class="na-btn" data-na="${master}">対象外</button>`;
+    // 対象 (cột C của Excel): 〇 áp dụng → "○", - không áp dụng → để trống + bắt buộc ghi lý do.
+    if(step.role==='me')side=`<div class="round scope">対象${buttons(master,['〇','na'],it.vi+' · 対象: 〇 áp dụng, - không áp dụng')}</div>`+side;
   }
   if(step.owner){
     const list=step.topic.items,i=list.indexOf(it);
@@ -814,7 +865,7 @@ function exhibitHtml(pi,step,idx){
     <span class="cnt"></span>${IC.chev}</summary><div class="body">`;
   if(step.flow)h+=`<div class="flow">${IC.flow}<span>${esc(step.flow)}</span></div>`;
   if(rnd){
-    h+=`<div class="grp">${role==='me'?'Tự kiểm tra · 〇 Đạt · △ Cần sửa':'Kiểm tra · ○ Đạt · 修正 Yêu cầu sửa'}</div>`;
+    if(role!=='me')h+=`<div class="grp">Kiểm tra · ○ Đạt · 修正 Yêu cầu sửa</div>`;
     if(!step.owner&&S[step.id+'-0']===true)h+='<p class="other">Bản cũ đã đánh dấu sửa xong cả bước. Chưa có kết quả từng mục.</p>';
   }
   let group;
@@ -834,9 +885,9 @@ function build(){
   let html='';
   Store.content.tabs.forEach((tab,pi)=>{
     html+=`<div role="tabpanel" id="panel${pi}" aria-labelledby="tab${pi}" ${pi===active?'':'hidden'}>${pi?legend:''}`;
-    html+=`<div class="phase">${IC['p'+pi]}<h2>${esc(tab.heading)}<span class="ja">${esc(tab.ja)}</span></h2></div><p class="phase-sub">${esc(tab.sub)}</p>`;
+    html+=`<div class="phase">${IC['p'+pi]}<h2>${esc(tab.heading)}<span class="ja">${esc(tab.ja)}</span></h2>${pi?'':iconBtn('help','Lưu ý kiểm tra bản vẽ · 図面照査注意点','data-help aria-haspopup="dialog"','help')}</div><p class="phase-sub">${esc(tab.sub)}</p>`;
     html+=`<div class="ed-only ed-banner"><span class="ed-msg">Đang chỉnh sửa nội dung tab này. Dữ liệu lưu trên máy này.</span>${iconBtn('restore','Khôi phục nội dung gốc của tab','data-act="restore"','danger')}<span class="tsep" aria-hidden="true"></span>${iconBtn('check','Xong chỉnh sửa','data-act="done-edit"','go')}</div>`;
-    if(pi)html+=bookFields();
+    html+=pi?bookFields():dateField();
     Store.steps(pi).forEach((step,idx)=>{stepMap.set(step.id,step);html+=exhibitHtml(pi,step,idx)});
     html+='<p class="all-clear" hidden>Không còn mục tồn trong tab này.</p>';
     html+=`<button type="button" class="add-row topic ed-only" data-act="add-topic" title="Thêm chủ đề mới" aria-label="Thêm chủ đề mới">${svg('plus')}</button></div>`;
@@ -856,6 +907,7 @@ function render(){
       const key=el.dataset.key,id=el.dataset.id,it=topic.items.find(i=>i.key===key);
       const master=topic.id+'-'+key;
       const na=rnd&&S[master]==='na';
+      const needReason=na&&step.owner&&!(S[id+':memo']||'').trim();
       el.hidden=!!(gate&&it!==gate&&S[topic.id+'-'+gate.key]===gate.gate)||!!(it.hideIf&&S[it.hideIf.id]===it.hideIf.value);
       if(el.hidden){el.classList.remove('pending');return}
       let ok=!!S[id];
@@ -871,20 +923,21 @@ function render(){
         peer.hidden=!memo;
         peer.textContent=memo?(checker?'Người lập · ':'Người KT · ')+memo:'';
         const other=el.querySelector('.other');
-        other.textContent=na?'対象外 · Không áp dụng':(checker?'Tự kiểm tra':'Người KT')+' · '+(checker?self:review).map((v,i)=>(i+1)+' '+(v||'—')).join('  /  ');
-        other.classList.toggle('warn',!na&&(needs||self[a]==='△'));
+        other.textContent=na?'対象外 · Không áp dụng'+(needReason?' · Cần ghi lý do vào ghi chú':''):(checker?'Tự kiểm tra':'Người KT')+' · '+(checker?self:review).map((v,i)=>(i+1)+' '+(v||'—')).join('  /  ');
+        other.classList.toggle('warn',needReason||!na&&(needs||self[a]==='△'));
       }
       el.classList.toggle('done',!na&&ok&&(rnd||!['差異有','要相談'].includes(S[id])));
       el.classList.toggle('na',na);
-      el.classList.toggle('pending',!na&&!el.classList.contains('done'));
+      el.classList.toggle('need-reason',needReason);
+      el.classList.toggle('pending',needReason||!na&&!el.classList.contains('done'));
       el.querySelector('.rounds')?.toggleAttribute('hidden',na);
       el.querySelectorAll('.seg button').forEach(b=>{
         const on=b.dataset.v===S[b.dataset.id];
         b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
       });
       const ta=el.querySelector('textarea[data-memo]');if(ta)ta.placeholder=memoPlaceholder(step,it);
-      const nb=el.querySelector('[data-na]');if(nb)nb.textContent=na?'Áp dụng lại':'対象外';
       if(!na){t++;if(ok)d++}
+      else if(needReason)t++;   // "không áp dụng" chỉ xong khi đã ghi lý do
     });
     const any=ex.querySelectorAll('.item').length;
     ex.querySelector('.cnt').textContent=t?`${d}/${t}`:any?'対象外':'—';
@@ -896,6 +949,8 @@ function render(){
     const sel=(i===1&&only.checked?'.exhibit.me':'.exhibit')+'.has-pending';
     pn.querySelector('.all-clear').hidden=!(pendingOnly()&&!pn.querySelector(sel));
   });
+  const dateInput=app.querySelector('[data-date-field]');
+  if(dateInput&&document.activeElement!==dateInput)dateInput.value=S['0-book:date']||'';
   updateOpenButton();
   refreshTopics();
   const p=total?Math.floor(done*100/total):0;
@@ -1042,6 +1097,10 @@ app.addEventListener('change',e=>{
 });
 
 app.addEventListener('input',e=>{
+  if(e.target.matches('[data-date-field]')){
+    Store.setValue('0-book:date',e.target.value);
+    return;
+  }
   if(e.target.dataset.excelField){
     Store.setValue(e.target.dataset.excelField,e.target.value);
     return;
@@ -1060,6 +1119,7 @@ app.addEventListener('input',e=>{
   const id=e.target.dataset.memo;
   Store.setValue(id+':memo',e.target.value||undefined);
   const parts=id.split('-'),step=stepMap.get(parts[0]+'-'+parts[1]);
+  if(step&&S[step.topic.id+'-'+parts[2]]==='na')render();   // lý do không áp dụng → cập nhật trạng thái
   if(step&&isRounds(tabOf(step.id))){
     const peer=app.querySelector(`.item[data-id="${step.pair}-${parts[2]}"] .peer`);
     if(!peer)return;
@@ -1142,13 +1202,15 @@ app.addEventListener('click',e=>{
   if(b){
     const id=b.dataset.id,was=S[id];
     Store.setValue(id,was===b.dataset.v?undefined:b.dataset.v);render();
-    if(!was&&S[id])confetti(b);
+    if(!was&&S[id]&&S[id]!=='na')confetti(b);
     // kết quả cần giải thích → mở sẵn ô ghi chú (không cướp focus)
-    if(['差異有','要相談','△','修正'].includes(S[id]))b.closest('.item').querySelector('details.memo')?.setAttribute('open','');
+    const memo=b.closest('.item').querySelector('details.memo');
+    if(['差異有','要相談','△','修正','na'].includes(S[id]))memo?.setAttribute('open','');
+    // "-" không áp dụng: bắt buộc ghi lý do → đưa con trỏ vào ô ghi chú
+    if(S[id]==='na'&&!(S[id+':memo']||'').trim())memo?.querySelector('textarea').focus();
     return;
   }
-  const n=e.target.closest('[data-na]');
-  if(n){const id=n.dataset.na;Store.setValue(id,S[id]==='na'?undefined:'na');render()}
+  if(e.target.closest('[data-help]'))helpDialog.showModal();
 });
 
 /* ---------- chế độ chỉnh sửa ---------- */
@@ -1355,6 +1417,8 @@ exportChoices.onclick=function(event){
   exportChoices.hidePopover();
   try{
     if(typeof createChecklistFile!=='function')throw Error('Thiếu file assets/checklist-export.js');
+    const missing=active?Store.content.tabs[1].topics.flatMap(t=>t.items.filter(it=>S[t.id+'-'+it.key]==='na'&&!(S[t.id+'-'+it.key+':memo']||'').trim()).map(it=>t.vi+' › '+it.vi)):[];
+    if(missing.length&&!confirm('Mục không áp dụng (-) chưa ghi lý do:\n• '+missing.join('\n• ')+'\n\nLý do được ghi vào cột ghi chú người lập trong Excel. Vẫn xuất?'))return;
     const {state,skipped}=Store.toExcelState(active);
     if(skipped.length&&!confirm('Mẫu Excel không có chỗ cho:\n• '+skipped.join('\n• ')+'\n\nVẫn xuất phần còn lại?'))return;
     const name=Store.currentProject().name.replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40);
@@ -1428,7 +1492,8 @@ function pendingReport(){
     const step=stepMap.get(ex.dataset.sid);
     const rows=[...ex.querySelectorAll('.item.pending')].map(el=>{
       const id=el.dataset.id;
-      return {it:step.topic.items.find(i=>i.key===el.dataset.key),v:rnd?lastOf(results(id)):S[id],memo:S[id+':memo']};
+      const na=rnd&&S[step.topic.id+'-'+el.dataset.key]==='na';
+      return {it:step.topic.items.find(i=>i.key===el.dataset.key),v:na?'対象外 · chưa ghi lý do':rnd?lastOf(results(id)):S[id],memo:S[id+':memo']};
     }).sort((a,b)=>ISSUES.includes(b.v)-ISSUES.includes(a.v));
     lines.push('','■ '+(rnd?'Bước '+step.number:step.number)+' · '+step.vi+(step.ja?' / '+step.ja:''));
     for(const {it,v,memo} of rows){
